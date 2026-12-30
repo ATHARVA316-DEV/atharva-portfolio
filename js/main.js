@@ -571,9 +571,90 @@
     });
   }
 
+  /* UPDATED SECTION: 21st.dev Scroll Progress + Kawaii Kinetic Text + Motionsites Parallax */
+  function initScrollProgress() {
+    const bar = document.getElementById("scroll-progress");
+    if (!bar) return;
+    let ticking = false;
+    function update() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      ticking = false;
+    }
+    update();
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  function initKineticHeroText() {
+    const el = document.getElementById("kinetic-word");
+    if (!el || prefersReduced) return;
+    const phrases = [
+      "45nm silicon",
+      "custom KiCad PCBs",
+      "embedded firmware",
+      "Edge AI & robotics"
+    ];
+    let index = 0;
+
+    setInterval(() => {
+      el.classList.add("is-exiting");
+      setTimeout(() => {
+        index = (index + 1) % phrases.length;
+        el.textContent = phrases[index];
+        el.classList.remove("is-exiting");
+        el.classList.add("is-entering");
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            el.classList.remove("is-entering");
+          });
+        });
+      }, 280);
+    }, 2800);
+  }
+
+  function initHeroParallax() {
+    const frame = document.querySelector("[data-parallax='hero']");
+    if (!frame || !isFinePointer || prefersReduced) return;
+    let ticking = false;
+    function update() {
+      if (window.innerWidth <= 840) {
+        frame.style.transform = "";
+        ticking = false;
+        return;
+      }
+      const offset = Math.min(24, Math.max(0, window.scrollY * 0.06));
+      frame.style.transform = "translateY(" + offset.toFixed(1) + "px)";
+      ticking = false;
+    }
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+  }
+
   initPageTransitions();
+  initScrollProgress();
   hydrateConfig();
   initNav();
+  initKineticHeroText();
+  initHeroParallax();
   initFeatured();
   initArchive();
   initGallery();

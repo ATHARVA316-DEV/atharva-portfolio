@@ -64,7 +64,30 @@
   const yearEl = document.getElementById("current-year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* Header scroll & mobile drawer */
+  /* Header scroll, reading progress & mobile drawer */
+  const progressBar = document.getElementById("scroll-progress");
+  if (progressBar) {
+    let pTick = false;
+    const updateProgress = () => {
+      const top = window.scrollY || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = height > 0 ? Math.min(1, Math.max(0, top / height)) : 0;
+      progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      pTick = false;
+    };
+    updateProgress();
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!pTick) {
+          requestAnimationFrame(updateProgress);
+          pTick = true;
+        }
+      },
+      { passive: true }
+    );
+  }
+
   const header = document.getElementById("site-header");
   if (header) {
     const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 18);

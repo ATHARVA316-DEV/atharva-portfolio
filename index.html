@@ -9,11 +9,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Header / Navbar -->
@@ -45,40 +46,61 @@
   </header>
 
   <main id="main">
-    <!-- Hero Section -->
+    <!-- UPDATED SECTION: Supahero Architectural Hero + Kawaii Kinetic Type + Originkit Roll Buttons -->
     <section class="hero" id="home">
       <div class="hero-ambient" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-content">
-          <div class="hero-eyebrow reveal">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span class="mono" data-config="location">Bengaluru, India</span>
-            <span class="badge-sep" aria-hidden="true">&middot;</span>
-            <span class="mono">Hardware, VLSI &amp; Edge AI</span>
+          <div class="hero-meta-bar mono reveal" aria-label="Profile metadata">
+            <span data-config="location">BENGALURU, INDIA</span>
+            <span class="meta-divider" aria-hidden="true">/</span>
+            <span>PES UNIVERSITY &middot; B.TECH ECE</span>
+            <span class="meta-divider" aria-hidden="true">/</span>
+            <span class="text-accent">OPEN TO ROLES</span>
           </div>
 
-          <h1 class="hero-title reveal" style="--reveal-delay: 60ms">
-            HI, I'M ATHARVA M
-            <span class="serif-italic">from silicon to real-world systems.</span>
+          <h1 class="hero-title">
+            <span class="hero-line-mask">
+              <span class="hero-line-inner" style="--line-delay: 40ms">HI, I'M ATHARVA M</span>
+            </span>
+            <span class="hero-line-mask">
+              <span class="hero-line-inner serif-italic" style="--line-delay: 140ms">
+                engineering <span class="kinetic-wrap"><span class="kinetic-word" id="kinetic-word">45nm silicon</span><span class="kinetic-caret" aria-hidden="true">_</span></span>
+              </span>
+            </span>
           </h1>
 
-          <p class="hero-intro reveal" style="--reveal-delay: 120ms" data-config="tagline">
+          <p class="hero-intro reveal" style="--reveal-delay: 180ms" data-config="tagline">
             I build from 45nm silicon and custom PCBs to embedded firmware and Edge AI.
           </p>
 
-          <div class="hero-actions reveal" style="--reveal-delay: 180ms">
-            <a class="btn btn-primary magnetic" href="#work">
-              View Work
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <div class="hero-actions reveal" style="--reveal-delay: 240ms">
+            <a class="btn btn-primary btn-kinetic magnetic" href="#work">
+              <span class="btn-label-viewport">
+                <span class="btn-label-track">
+                  <span>View Work</span>
+                  <span aria-hidden="true">View Work</span>
+                </span>
+              </span>
+              <span class="btn-arrow-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
             </a>
-            <a class="btn btn-outline magnetic" href="#contact">Contact Me</a>
+            <a class="btn btn-outline btn-kinetic magnetic" href="#contact">
+              <span class="btn-label-viewport">
+                <span class="btn-label-track">
+                  <span>Contact Me</span>
+                  <span aria-hidden="true">Contact Me</span>
+                </span>
+              </span>
+            </a>
             <a class="btn btn-ghost resume-link" href="assets/Atharva_M_Resume.pdf" data-resume-link="true" target="_blank" rel="noopener">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Resume PDF
             </a>
           </div>
 
-          <div class="hero-stats reveal" style="--reveal-delay: 240ms" aria-label="Engineering highlights">
+          <div class="hero-stats reveal" style="--reveal-delay: 300ms" aria-label="Engineering highlights">
             <div class="stat-item">
               <span class="stat-value mono">36+</span>
               <span class="stat-label">GitHub Repos</span>
@@ -92,14 +114,14 @@
               <span class="stat-label">Case Studies</span>
             </div>
             <div class="stat-item">
-              <span class="stat-value mono">Team Haya</span>
-              <span class="stat-label">EV &amp; SEVC</span>
+              <span class="stat-value mono">PES University</span>
+              <span class="stat-label">JoEL &middot; ECE STAP</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-visual reveal" style="--reveal-delay: 140ms">
-          <div class="portrait-frame">
+        <div class="hero-visual reveal" style="--reveal-delay: 160ms">
+          <div class="portrait-frame" data-parallax="hero">
             <div class="portrait-img-wrap">
               <img
                 src="assets/atharva-hero-portrait.png"
@@ -111,13 +133,46 @@
               />
             </div>
             <div class="portrait-meta mono">
-              <span>12.9716&deg; N, 77.5946&deg; E</span>
-              <span class="text-accent">SYS.ONLINE</span>
+              <span>ATHARVA M &middot; BENGALURU</span>
+              <span class="text-accent">PESU ECE / JoEL STAP</span>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- UPDATED SECTION: 21st.dev Hardware & Silicon Seamless Marquee -->
+    <div class="tech-marquee" aria-label="Core engineering stack marquee">
+      <div class="marquee-track mono">
+        <span>VERILOG</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span>SYSTEMVERILOG</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span>CADENCE VIRTUOSO 45NM</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span>GENUS 90NM</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span>AMBA AXI4</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span>DDR4 RTL</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span>KICAD 9</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span>ESP32-S3</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span>STM32 CORTEX-M4</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span>UART / CAN</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span>PYTORCH TINYML</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span>PPO RL</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span>OPENCV SLAM</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <!-- Duplicate track for seamless loop -->
+        <span aria-hidden="true">VERILOG</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span aria-hidden="true">SYSTEMVERILOG</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span aria-hidden="true">CADENCE VIRTUOSO 45NM</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span aria-hidden="true">GENUS 90NM</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span aria-hidden="true">AMBA AXI4</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span aria-hidden="true">DDR4 RTL</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span aria-hidden="true">KICAD 9</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span aria-hidden="true">ESP32-S3</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span aria-hidden="true">STM32 CORTEX-M4</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span aria-hidden="true">UART / CAN</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span aria-hidden="true">PYTORCH TINYML</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span aria-hidden="true">PPO RL</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+        <span aria-hidden="true">OPENCV SLAM</span><span class="marquee-dot" aria-hidden="true">&middot;</span>
+      </div>
+    </div>
 
     <!-- Work Section: Asymmetric Featured Showcase (Top 6) + Filterable Archive (All 15) -->
     <section class="section" id="work">
@@ -437,9 +492,16 @@
 
               <div class="form-actions">
                 <span class="form-note mono">To: matharva357@gmail.com</span>
-                <button class="btn btn-primary magnetic" type="submit">
-                  Send Message
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <button class="btn btn-primary btn-kinetic magnetic" type="submit">
+                  <span class="btn-label-viewport">
+                    <span class="btn-label-track">
+                      <span>Send Message</span>
+                      <span aria-hidden="true">Send Message</span>
+                    </span>
+                  </span>
+                  <span class="btn-arrow-circle" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  </span>
                 </button>
               </div>
             </form>
