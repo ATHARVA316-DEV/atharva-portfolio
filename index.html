@@ -137,10 +137,12 @@
               <img
                 src="assets/atharva-hero-portrait.png"
                 alt="Atharva M presenting during an engineering session"
-                class="hero-portrait"
+                class="hero-portrait img-blur-up"
                 width="420"
                 height="525"
                 loading="eager"
+                fetchpriority="high"
+                decoding="async"
               />
             </div>
             <div class="portrait-meta mono">
@@ -229,8 +231,12 @@
             </div>
           </div>
 
+          <!-- LOADING STATE #4: Reserved space skeletons for archive rows -->
           <div class="archive-list" id="archive-list" aria-live="polite">
-            <!-- Populated dynamically by js/main.js -->
+            <div class="skeleton-archive-row" aria-hidden="true"></div>
+            <div class="skeleton-archive-row" aria-hidden="true"></div>
+            <div class="skeleton-archive-row" aria-hidden="true"></div>
+            <div class="skeleton-archive-row" aria-hidden="true"></div>
           </div>
 
           <div class="projects-more reveal">
@@ -260,7 +266,11 @@
               <img
                 src="assets/atharva-pesu-pcb-lab.png"
                 alt="Atharva M preparing a single-layer PCB toner-transfer mask in the PES University lab"
+                class="img-blur-up"
+                width="800"
+                height="600"
                 loading="lazy"
+                decoding="async"
               />
               <figcaption class="media-caption mono">
                 PES University Lab &mdash; Single-layer PCB toner-transfer prep
@@ -421,8 +431,11 @@
           </p>
         </div>
 
+        <!-- LOADING STATE #4: Reserved space skeletons for lab gallery -->
         <div class="gallery-grid" id="gallery-grid">
-          <!-- Populated dynamically by js/main.js -->
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-gallery-media"></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-gallery-media"></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-gallery-media"></div></div>
         </div>
       </div>
     </section>
@@ -519,17 +532,29 @@
                 </div>
               </div>
 
+              <!-- LOADING STATE #9: Auto-Retry Countdown Banner (used when Formspree endpoint is active) -->
+              <div class="retry-banner mono" id="retry-banner" role="status" aria-live="polite" hidden>
+                <span id="retry-text">Connection lost. Retrying in 3...</span>
+                <div class="retry-actions">
+                  <button class="btn btn-sm btn-outline" type="button" id="retry-now-btn">Retry now</button>
+                  <button class="btn btn-sm btn-ghost" type="button" id="retry-mailto-btn">Open email app</button>
+                </div>
+              </div>
+
               <div class="form-actions">
                 <span class="form-note mono">To: matharva357@gmail.com</span>
-                <button class="btn btn-primary btn-kinetic magnetic" type="submit">
+                <!-- TRANSITION #7: Morphable submit button -->
+                <button class="btn btn-primary btn-kinetic btn-morph magnetic" type="submit" id="cf-submit-btn">
                   <span class="btn-label-viewport">
                     <span class="btn-label-track">
-                      <span>Send Message</span>
-                      <span aria-hidden="true">Send Message</span>
+                      <span class="btn-morph-label">Send Message</span>
+                      <span class="btn-morph-label-alt" aria-hidden="true">Send Message</span>
                     </span>
                   </span>
                   <span class="btn-arrow-circle" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    <svg class="btn-icon-send" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    <span class="btn-spinner" hidden></span>
+                    <svg class="btn-icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" hidden><polyline points="20 6 9 17 4 12"/></svg>
                   </span>
                 </button>
               </div>
@@ -554,21 +579,71 @@
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
+  <!-- TRANSITION #2, #3, #4: Native Quick View Dialog with Angle Switcher & 1.5x Schematic Zoom -->
+  <dialog class="quickview-dialog" id="quickview-dialog" aria-labelledby="qv-title">
+    <div class="qv-panel">
+      <div class="qv-topbar">
+        <span class="qv-kicker mono" id="qv-kicker">QUICK VIEW</span>
+        <div class="qv-topbar-actions">
+          <button class="btn btn-sm btn-outline qv-zoom-btn mono" type="button" id="qv-zoom-btn" aria-pressed="false">Zoom 1.5&times;</button>
+          <button class="qv-close" type="button" id="qv-close-btn" aria-label="Close quick view">&times;</button>
+        </div>
+      </div>
+
+      <div class="qv-grid">
+        <div class="qv-media-col">
+          <div class="qv-stage" id="qv-stage">
+            <img class="qv-img img-blur-up" id="qv-img" src="" alt="" width="800" height="500" decoding="async" />
+          </div>
+          <div class="qv-caption mono" id="qv-caption"></div>
+          <div class="qv-angles" id="qv-angles" role="group" aria-label="Project image angles"></div>
+        </div>
+
+        <div class="qv-info-col">
+          <h3 class="qv-title" id="qv-title"></h3>
+          <p class="qv-desc" id="qv-desc"></p>
+          <div class="qv-metrics" id="qv-metrics"></div>
+          <div class="qv-cs-pair" id="qv-cs-pair"></div>
+          <div class="qv-actions">
+            <a class="btn btn-primary" id="qv-detail-link" href="project.html">Full Case Study &rarr;</a>
+            <a class="btn btn-outline" id="qv-github-link" href="https://github.com/ATHARVA316-DEV" target="_blank" rel="noopener">GitHub &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Lightbox Modal (with TRANSITION #4: 1.5x Schematic / PCB Zoom) -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
-    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image preview">&times;</button>
+    <div class="lightbox-controls">
+      <button class="btn btn-sm btn-outline mono" id="lightbox-zoom-btn" type="button" aria-pressed="false">Zoom 1.5&times;</button>
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image preview">&times;</button>
+    </div>
     <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous image">&#8249;</button>
-    <figure class="lightbox-figure">
-      <img id="lightbox-img" src="" alt="" />
+    <figure class="lightbox-figure" id="lightbox-figure">
+      <div class="lightbox-zoom-stage" id="lightbox-zoom-stage">
+        <img id="lightbox-img" src="" alt="" decoding="async" />
+      </div>
       <figcaption id="lightbox-caption"></figcaption>
     </figure>
     <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Next image">&#8250;</button>
   </div>
 
+  <!-- LOADING STATE #7: Honest Byte-Level Resume Download Progress HUD -->
+  <div class="download-hud mono" id="download-hud" role="status" aria-live="polite" hidden>
+    <div class="download-hud-row">
+      <span id="download-hud-label">Downloading Resume&hellip;</span>
+      <span id="download-hud-pct">0%</span>
+    </div>
+    <div class="download-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="download-progressbar">
+      <div class="download-bar-fill" id="download-bar-fill"></div>
+    </div>
+  </div>
+
   <!-- Toast notification -->
   <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- Custom Desktop Cursor (CSS hides completely on mobile/touch) -->
+  <!-- Custom Desktop Electronics Oscilloscope Probe Cursor (CSS hides on mobile/touch) -->
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 

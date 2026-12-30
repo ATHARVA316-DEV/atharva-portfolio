@@ -297,11 +297,77 @@ figcaption,
     background: rgba(16, 185, 129, 0.08);
   }
 
+  /* Electronics Oscilloscope PROBE Reticle Cursor (replaces flat green VIEW dot) */
   body.has-custom-cursor.cursor-view .cursor-ring {
-    width: 72px;
-    height: 72px;
+    position: fixed;
+    width: 82px;
+    height: 82px;
+    background: rgba(6, 14, 10, 0.68);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1.5px solid var(--accent-bright);
+    box-shadow:
+      0 0 22px rgba(16, 185, 129, 0.28),
+      inset 0 0 14px rgba(16, 185, 129, 0.14);
+    color: var(--accent-bright);
+  }
+
+  body.has-custom-cursor.cursor-view .cursor-ring::before,
+  body.has-custom-cursor.cursor-view .cursor-ring::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
     background: var(--accent-bright);
-    border-color: var(--accent-bright);
+    opacity: 0.9;
+  }
+
+  /* Horizontal crosshair ticks (left/right edges) */
+  body.has-custom-cursor.cursor-view .cursor-ring::before {
+    left: -5px;
+    right: -5px;
+    top: 50%;
+    height: 1.5px;
+    transform: translateY(-50%);
+    background: linear-gradient(
+      90deg,
+      var(--accent-bright) 0 10px,
+      transparent 10px calc(100% - 10px),
+      var(--accent-bright) calc(100% - 10px) 100%
+    );
+  }
+
+  /* Vertical crosshair ticks (top/bottom edges) */
+  body.has-custom-cursor.cursor-view .cursor-ring::after {
+    top: -5px;
+    bottom: -5px;
+    left: 50%;
+    width: 1.5px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      180deg,
+      var(--accent-bright) 0 10px,
+      transparent 10px calc(100% - 10px),
+      var(--accent-bright) calc(100% - 10px) 100%
+    );
+  }
+
+  .cursor-probe-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    line-height: 1;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--accent-bright);
+  }
+
+  .cursor-probe-content svg {
+    display: block;
+    filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.55));
   }
 
   body.has-custom-cursor.cursor-view .cursor-dot {
@@ -2558,5 +2624,522 @@ textarea.form-input {
 
   .kinetic-wrap {
     white-space: normal;
+  }
+}
+
+
+/* ==========================================================================
+   v5: Perceived Performance Loading States & Tactile Micro-Interactions
+   ========================================================================== */
+
+/* LOADING STATE #5: No White Flash — Native Cross-Document View Transitions */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 1ms !important;
+  }
+}
+
+/* LOADING STATE #3: Blur-Up Images (LQIP Crossfade) */
+.img-blur-up {
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(1.03);
+  transition: opacity 360ms var(--ease-out), filter 420ms var(--ease-out), transform 420ms var(--ease-out);
+}
+
+.img-blur-up.is-loaded {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img-blur-up {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* LOADING STATE #4: Reserved Space Skeletons for Archive & Gallery */
+.skeleton-archive-row {
+  height: 76px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(
+    90deg,
+    var(--surface) 0%,
+    var(--surface-elevated) 50%,
+    var(--surface) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-gallery-media {
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+}
+
+/* TRANSITION #1: Hover / Touch Secondary Image Swap on Featured Cards */
+.featured-thumb-primary,
+.featured-thumb-secondary {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 300ms var(--ease-out), transform 520ms var(--ease-out);
+}
+
+.featured-thumb-secondary {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .featured-card.has-alt:hover .featured-thumb-secondary {
+    opacity: 1;
+  }
+
+  .featured-card.has-alt:hover .featured-thumb-primary {
+    opacity: 0;
+  }
+}
+
+.featured-card.show-alt .featured-thumb-secondary {
+  opacity: 1;
+}
+
+.featured-card.show-alt .featured-thumb-primary {
+  opacity: 0;
+}
+
+.thumb-dots {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.28rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(6, 8, 7, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+}
+
+.thumb-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.34);
+  transition: transform 200ms var(--ease-out), background-color 200ms ease;
+}
+
+.thumb-dot[aria-pressed="true"] {
+  background: var(--accent-bright);
+  transform: scale(1.25);
+}
+
+/* Featured Card Quick View Footer Button */
+.featured-footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.qv-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+@media (hover: hover) {
+  .qv-trigger-btn:hover {
+    color: var(--accent-bright);
+    border-color: var(--border-strong);
+    background: var(--accent-dim);
+  }
+}
+
+/* TRANSITION #2, #3, #4: Native <dialog> Quick View Modal + Angle Switcher + 1.5x Zoom */
+.quickview-dialog {
+  padding: 0;
+  margin: auto;
+  width: min(1020px, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 2rem);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  overflow: auto;
+  box-shadow: 0 24px 70px rgba(16, 185, 129, 0.16);
+}
+
+.quickview-dialog::backdrop {
+  background: rgba(3, 5, 4, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+.quickview-dialog[open] {
+  animation: qvEnter 240ms var(--ease-out);
+}
+
+@keyframes qvEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.qv-panel {
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.qv-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.qv-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-bright);
+}
+
+.qv-topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.qv-zoom-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.qv-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.35rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (hover: hover) {
+  .qv-close:hover {
+    border-color: var(--accent-bright);
+    color: var(--accent-bright);
+  }
+}
+
+.qv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+/* TRANSITION #4: 1.5x Schematic / PCB Detail Zoom Stage */
+.qv-stage,
+.lightbox-zoom-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  --zx: 50%;
+  --zy: 50%;
+}
+
+.qv-stage {
+  aspect-ratio: 16 / 10;
+}
+
+.qv-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: var(--zx) var(--zy);
+  transition: transform 240ms var(--ease-out), opacity 220ms ease;
+}
+
+.qv-stage.is-zoomed,
+.lightbox-zoom-stage.is-zoomed {
+  cursor: zoom-out;
+}
+
+.qv-stage.is-zoomed .qv-img,
+.lightbox-zoom-stage.is-zoomed img {
+  transform: scale(1.5);
+}
+
+.lightbox-controls {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  z-index: 1010;
+}
+
+.lightbox-controls .lightbox-close {
+  position: static;
+}
+
+.lightbox-controls [aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.lightbox-zoom-stage img {
+  transform-origin: var(--zx) var(--zy);
+  transition: transform 240ms var(--ease-out);
+}
+
+.qv-caption {
+  margin-top: 0.65rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  min-height: 1.2em;
+}
+
+/* TRANSITION #3: Gallery Angle Switcher Buttons */
+.qv-angles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.qv-angle-btn {
+  min-height: 34px;
+  padding: 0.25rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: all 200ms var(--ease-out);
+}
+
+.qv-angle-btn[aria-pressed="true"] {
+  background: var(--accent-dim);
+  border-color: var(--accent-bright);
+  color: var(--accent-bright);
+}
+
+.qv-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.qv-desc {
+  margin: 0 0 1rem;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.qv-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+
+.qv-metric {
+  padding: 0.65rem 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.qv-metric span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-subtle);
+}
+
+.qv-metric strong {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent-bright);
+}
+
+.qv-cs-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.qv-cs-pair strong {
+  color: var(--text);
+}
+
+.qv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* TRANSITION #7: Button Morph Spinner */
+.btn-spinner {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid rgba(4, 18, 12, 0.28);
+  border-top-color: var(--accent-text);
+  animation: btnSpin 0.65s linear infinite;
+}
+
+@keyframes btnSpin {
+  to { transform: rotate(360deg); }
+}
+
+.btn-morph.is-loading {
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.btn-morph.is-success {
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+}
+
+/* LOADING STATE #7: Honest Byte-Level Resume Download Progress HUD */
+.download-hud {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 1120;
+  width: min(300px, calc(100vw - 2rem));
+  padding: 0.85rem 1rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.18);
+  font-size: 0.76rem;
+}
+
+.download-hud[hidden] {
+  display: none;
+}
+
+.download-hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.download-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.download-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  transition: width 120ms linear;
+}
+
+/* LOADING STATE #9: Auto-Retry Countdown Banner */
+.retry-banner {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+  font-size: 0.76rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.retry-banner[hidden] {
+  display: none;
+}
+
+.retry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (max-width: 820px) {
+  .qv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qv-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .download-hud {
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    bottom: 4.5rem;
   }
 }

@@ -88,21 +88,37 @@
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
+  <!-- Lightbox Modal (with TRANSITION #4: 1.5x Schematic / PCB Zoom) -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
-    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image preview">&times;</button>
+    <div class="lightbox-controls">
+      <button class="btn btn-sm btn-outline mono" id="lightbox-zoom-btn" type="button" aria-pressed="false">Zoom 1.5&times;</button>
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image preview">&times;</button>
+    </div>
     <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous image">&#8249;</button>
-    <figure class="lightbox-figure">
-      <img id="lightbox-img" src="" alt="" />
+    <figure class="lightbox-figure" id="lightbox-figure">
+      <div class="lightbox-zoom-stage" id="lightbox-zoom-stage">
+        <img id="lightbox-img" src="" alt="" decoding="async" />
+      </div>
       <figcaption id="lightbox-caption"></figcaption>
     </figure>
     <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Next image">&#8250;</button>
   </div>
 
+  <!-- LOADING STATE #7: Honest Byte-Level Resume Download Progress HUD -->
+  <div class="download-hud mono" id="download-hud" role="status" aria-live="polite" hidden>
+    <div class="download-hud-row">
+      <span id="download-hud-label">Downloading Resume&hellip;</span>
+      <span id="download-hud-pct">0%</span>
+    </div>
+    <div class="download-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="download-progressbar">
+      <div class="download-bar-fill" id="download-bar-fill"></div>
+    </div>
+  </div>
+
   <!-- Toast notification -->
   <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- Custom Desktop Cursor -->
+  <!-- Custom Desktop Electronics Oscilloscope Probe Cursor -->
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 

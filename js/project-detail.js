@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Project Case-Study Detail Script (project.html?id=<slug>) — v2
-   Renders Problem -> Solution -> Process -> Results, gallery + touch swipe,
-   scroll reveals, page transitions, and desktop custom cursor.
+   Project Case-Study Detail Script (project.html?id=<slug>) — v5
+   Blur-up images, View Transitions, Prev/Next preload, 1.5x schematic zoom,
+   honest Resume PDF download progress, and oscilloscope PROBE cursor.
    ========================================================================== */
 
 (function () {
@@ -17,6 +17,18 @@
   const prefersReduced =
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const saveData = Boolean(
+    navigator.connection &&
+      (navigator.connection.saveData || navigator.connection.effectiveType === "2g")
+  );
+
+  const PROBE_HTML =
+    '<span class="cursor-probe-content">' +
+      '<svg width="34" height="16" viewBox="0 0 34 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M1 9H7L10 9L12.5 2L16.5 14L19.5 6L22 9H33"/>' +
+      '</svg>' +
+      '<span>PROBE</span>' +
+    '</span>';
 
   function esc(str) {
     return String(str)
@@ -27,7 +39,7 @@
       .replace(/'/g, "&#39;");
   }
 
-  /* Smooth page-transition fade + bfcache reset */
+  /* LOADING STATE #5: No white flash */
   requestAnimationFrame(() => document.body.classList.add("page-ready"));
   window.addEventListener("pageshow", () => {
     document.body.classList.remove("page-leaving");
@@ -53,6 +65,8 @@
         return;
       }
       if (/^https?:\/\//i.test(href) && !href.startsWith(window.location.origin)) return;
+      if ("startViewTransition" in document && CSS.supports("view-transition-name: root")) return;
+
       event.preventDefault();
       document.body.classList.add("page-leaving");
       setTimeout(() => {
@@ -64,7 +78,7 @@
   const yearEl = document.getElementById("current-year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* Header scroll, reading progress & mobile drawer */
+  /* Reading Scroll Progress */
   const progressBar = document.getElementById("scroll-progress");
   if (progressBar) {
     let pTick = false;
@@ -88,6 +102,7 @@
     );
   }
 
+  /* Header scroll & mobile drawer */
   const header = document.getElementById("site-header");
   if (header) {
     const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 18);
@@ -110,7 +125,7 @@
     });
   }
 
-  /* Toast & Resume check */
+  /* Toast */
   let toastTimer = null;
   function showToast(message) {
     const toast = document.getElementById("toast");
@@ -123,21 +138,92 @@
     }, 3200);
   }
 
+  /* LOADING STATE #7: Honest byte-level Resume PDF download progress */
+  async function downloadResumeWithProgress(url) {
+    const hud = document.getElementById("download-hud");
+    const labelEl = document.getElementById("download-hud-label");
+    const pctEl = document.getElementById("download-hud-pct");
+    const barEl = document.getElementById("download-bar-fill");
+    const progEl = document.getElementById("download-progressbar");
+
+    if (!hud || !window.ReadableStream || window.location.protocol === "file:") {
+      window.open(url, "_blank", "noopener");
+      return;
+    }
+
+    try {
+      const res = await fetch(url);
+      if (!res.ok) {
+        showToast("Resume PDF placeholder: add your file at " + url);
+        return;
+      }
+      const total = parseInt(res.headers.get("Content-Length") || "0", 10);
+      if (!total || !res.body) {
+        window.open(url, "_blank", "noopener");
+        return;
+      }
+
+      hud.hidden = false;
+      labelEl.textContent = "Downloading Resume…";
+      pctEl.textContent = "0%";
+      barEl.style.width = "0%";
+      progEl.setAttribute("aria-valuenow", "0");
+
+      const reader = res.body.getReader();
+      const chunks = [];
+      let loaded = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        loaded += value.length;
+        const pct = Math.min(100, Math.round((loaded / total) * 100));
+        pctEl.textContent = pct + "%";
+        barEl.style.width = pct + "%";
+        progEl.setAttribute("aria-valuenow", String(pct));
+      }
+
+      const blobUrl = URL.createObjectURL(new Blob(chunks, { type: "application/pdf" }));
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = "Atharva_M_Resume.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      labelEl.textContent = "Resume Saved ✓";
+      setTimeout(() => {
+        hud.hidden = true;
+        URL.revokeObjectURL(blobUrl);
+      }, 1800);
+    } catch (_err) {
+      hud.hidden = true;
+      window.open(url, "_blank", "noopener");
+    }
+  }
+
   document.querySelectorAll("[data-resume-link='true']").forEach((link) => {
-    link.addEventListener("click", async (event) => {
+    link.addEventListener("click", (event) => {
       const href = link.getAttribute("href");
       if (!href || window.location.protocol === "file:") return;
-      try {
-        const res = await fetch(href, { method: "HEAD" });
-        if (!res.ok) {
-          event.preventDefault();
-          showToast("Resume PDF placeholder: add your file at " + href);
-        }
-      } catch (_err) {
-        /* Fallback to normal navigation */
-      }
+      event.preventDefault();
+      downloadResumeWithProgress(href);
     });
   });
+
+  /* LOADING STATE #3: Blur-Up image loader */
+  function hydrateBlurImages(root) {
+    (root || document).querySelectorAll("img.img-blur-up:not(.is-loaded)").forEach((img) => {
+      const done = () => img.classList.add("is-loaded");
+      if (img.complete && img.naturalWidth > 0) {
+        done();
+        return;
+      }
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", done, { once: true });
+      setTimeout(done, 2200);
+    });
+  }
 
   function observeReveals() {
     const targets = document.querySelectorAll(".reveal");
@@ -160,6 +246,7 @@
     targets.forEach((el) => obs.observe(el));
   }
 
+  /* Custom Desktop Electronics Oscilloscope PROBE Cursor */
   function initDesktopCursor() {
     if (!isFinePointer || prefersReduced) return;
     const dot = document.getElementById("cursor-dot");
@@ -168,12 +255,12 @@
 
     document.body.classList.add("has-custom-cursor");
     let mx = -100, my = -100, rx = -100, ry = -100;
+    let isProbeMode = false;
 
     document.addEventListener("pointermove", (event) => {
       if (event.pointerType !== "mouse") return;
       mx = event.clientX;
       my = event.clientY;
-      /* FIX #3: GPU translate3d instead of left/top layout thrash */
       dot.style.transform = "translate3d(" + mx + "px, " + my + "px, 0) translate(-50%, -50%)";
       document.body.classList.add("cursor-active");
     });
@@ -186,27 +273,36 @@
       if (event.target.closest("[data-cursor='view']")) {
         document.body.classList.add("cursor-view");
         document.body.classList.remove("cursor-hover");
-        ring.textContent = "VIEW";
+        if (!isProbeMode) {
+          ring.innerHTML = PROBE_HTML;
+          isProbeMode = true;
+        }
       } else if (event.target.closest("a, button")) {
         document.body.classList.add("cursor-hover");
         document.body.classList.remove("cursor-view");
-        ring.textContent = "";
+        if (isProbeMode) {
+          ring.textContent = "";
+          isProbeMode = false;
+        }
       } else {
         document.body.classList.remove("cursor-hover", "cursor-view");
-        ring.textContent = "";
+        if (isProbeMode) {
+          ring.textContent = "";
+          isProbeMode = false;
+        }
       }
     });
 
     function tick() {
       rx += (mx - rx) * 0.16;
       ry += (my - ry) * 0.16;
-      /* FIX #3: GPU translate3d for smooth 60fps ring tracking */
       ring.style.transform = "translate3d(" + rx.toFixed(1) + "px, " + ry.toFixed(1) + "px, 0) translate(-50%, -50%)";
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
   }
 
+  /* Lightbox with touch swipe + TRANSITION #4 1.5x Zoom */
   function initLightbox(items) {
     const modal = document.getElementById("lightbox");
     const imgEl = document.getElementById("lightbox-img");
@@ -214,16 +310,47 @@
     const closeBtn = document.getElementById("lightbox-close");
     const prevBtn = document.getElementById("lightbox-prev");
     const nextBtn = document.getElementById("lightbox-next");
+    const zoomBtn = document.getElementById("lightbox-zoom-btn");
+    const zoomStage = document.getElementById("lightbox-zoom-stage");
     if (!modal || !imgEl || !capEl || !items.length) return { open: () => {} };
 
     let idx = 0;
     let lastFocus = null;
     let touchStartX = 0;
+    let zoomed = false;
+
+    function setZoom(next) {
+      zoomed = Boolean(next);
+      if (zoomStage) {
+        zoomStage.classList.toggle("is-zoomed", zoomed);
+        if (!zoomed) {
+          zoomStage.style.setProperty("--zx", "50%");
+          zoomStage.style.setProperty("--zy", "50%");
+        }
+      }
+      if (zoomBtn) {
+        zoomBtn.setAttribute("aria-pressed", String(zoomed));
+        zoomBtn.textContent = zoomed ? "Reset Zoom" : "Zoom 1.5×";
+      }
+    }
+
+    if (zoomBtn) zoomBtn.addEventListener("click", () => setZoom(!zoomed));
+    if (zoomStage) {
+      zoomStage.addEventListener("pointermove", (event) => {
+        if (!zoomed || event.pointerType !== "mouse") return;
+        const rect = zoomStage.getBoundingClientRect();
+        const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+        const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+        zoomStage.style.setProperty("--zx", x.toFixed(1) + "%");
+        zoomStage.style.setProperty("--zy", y.toFixed(1) + "%");
+      });
+    }
 
     if (prevBtn) prevBtn.hidden = items.length < 2;
     if (nextBtn) nextBtn.hidden = items.length < 2;
 
     function show(nextIdx) {
+      setZoom(false);
       idx = (nextIdx + items.length) % items.length;
       const item = items[idx];
       imgEl.src = item.src;
@@ -240,6 +367,7 @@
     }
 
     function close() {
+      setZoom(false);
       modal.hidden = true;
       document.body.style.overflow = "";
       if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
@@ -263,11 +391,9 @@
     modal.addEventListener(
       "touchend",
       (event) => {
-        if (!event.changedTouches || !event.changedTouches[0] || items.length < 2) return;
+        if (zoomed || !event.changedTouches || !event.changedTouches[0] || items.length < 2) return;
         const deltaX = event.changedTouches[0].clientX - touchStartX;
-        if (Math.abs(deltaX) > 48) {
-          show(deltaX < 0 ? idx + 1 : idx - 1);
-        }
+        if (Math.abs(deltaX) > 48) show(deltaX < 0 ? idx + 1 : idx - 1);
       },
       { passive: true }
     );
@@ -352,7 +478,7 @@
       (img, i) =>
         '<figure class="detail-gallery-item reveal" data-cursor="view">' +
           '<button class="detail-gallery-btn" type="button" data-detail-img="' + i + '" aria-label="Zoom image: ' + esc(img.caption || img.alt || project.title) + '">' +
-            '<img src="' + esc(img.src) + '" alt="' + esc(img.alt || project.title) + '" loading="lazy" />' +
+            '<img class="img-blur-up" src="' + esc(img.src) + '" alt="' + esc(img.alt || project.title) + '" width="800" height="500" loading="lazy" decoding="async" />' +
             '<figcaption class="detail-gallery-cap mono">' + esc(img.caption || "") + '</figcaption>' +
           '</button>' +
         '</figure>'
@@ -360,17 +486,11 @@
     .join("");
 
   const processHtml = (cs.process || [])
-    .map(
-      (step, i) =>
-        '<li><span class="case-list-num">' + String(i + 1).padStart(2, "0") + '</span><span>' + esc(step) + '</span></li>'
-    )
+    .map((step, i) => '<li><span class="case-list-num">' + String(i + 1).padStart(2, "0") + '</span><span>' + esc(step) + '</span></li>')
     .join("");
 
   const resultsHtml = (cs.results || [])
-    .map(
-      (res, i) =>
-        '<li><span class="case-list-num">R' + (i + 1) + '</span><span>' + esc(res) + '</span></li>'
-    )
+    .map((res, i) => '<li><span class="case-list-num">R' + (i + 1) + '</span><span>' + esc(res) + '</span></li>')
     .join("");
 
   const tagsHtml = (project.tags || []).map((t) => '<span class="tag">' + esc(t) + '</span>').join("");
@@ -393,7 +513,7 @@
 
     '<div class="detail-hero-media reveal" data-cursor="view">' +
       '<button type="button" data-detail-img="0" aria-label="Zoom cover image">' +
-        '<img src="' + esc(galleryList[0].src) + '" alt="' + esc(galleryList[0].alt || project.title) + '" loading="eager" />' +
+        '<img class="img-blur-up" src="' + esc(galleryList[0].src) + '" alt="' + esc(galleryList[0].alt || project.title) + '" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" />' +
       '</button>' +
     '</div>' +
 
@@ -404,35 +524,16 @@
     '<div class="detail-body-grid">' +
       '<div class="detail-content">' +
         (cs.problem
-          ? '<section class="case-block reveal">' +
-              '<span class="case-step-kicker mono">01 // PROBLEM</span>' +
-              '<h2>The Challenge</h2>' +
-              '<p>' + esc(cs.problem) + '</p>' +
-            '</section>'
+          ? '<section class="case-block reveal"><span class="case-step-kicker mono">01 // PROBLEM</span><h2>The Challenge</h2><p>' + esc(cs.problem) + '</p></section>'
           : "") +
-
         (cs.solution
-          ? '<section class="case-block reveal">' +
-              '<span class="case-step-kicker mono">02 // SOLUTION</span>' +
-              '<h2>Architecture &amp; Approach</h2>' +
-              '<p>' + esc(cs.solution) + '</p>' +
-            '</section>'
+          ? '<section class="case-block reveal"><span class="case-step-kicker mono">02 // SOLUTION</span><h2>Architecture &amp; Approach</h2><p>' + esc(cs.solution) + '</p></section>'
           : "") +
-
         (processHtml
-          ? '<section class="case-block reveal">' +
-              '<span class="case-step-kicker mono">03 // PROCESS</span>' +
-              '<h2>How It Was Built &amp; Verified</h2>' +
-              '<ul class="case-list">' + processHtml + '</ul>' +
-            '</section>'
+          ? '<section class="case-block reveal"><span class="case-step-kicker mono">03 // PROCESS</span><h2>How It Was Built &amp; Verified</h2><ul class="case-list">' + processHtml + '</ul></section>'
           : "") +
-
         (resultsHtml
-          ? '<section class="case-block reveal">' +
-              '<span class="case-step-kicker mono">04 // RESULTS</span>' +
-              '<h2>Verified Outcomes</h2>' +
-              '<ul class="case-list">' + resultsHtml + '</ul>' +
-            '</section>'
+          ? '<section class="case-block reveal"><span class="case-step-kicker mono">04 // RESULTS</span><h2>Verified Outcomes</h2><ul class="case-list">' + resultsHtml + '</ul></section>'
           : "") +
       '</div>' +
 
@@ -445,30 +546,15 @@
             '<div class="sidebar-meta-row"><dt>Context</dt><dd>' + esc(project.timeline || "Open Source") + '</dd></div>' +
           '</dl>' +
         '</div>' +
-
-        '<div class="sidebar-card">' +
-          '<h3>Tools &amp; Stack</h3>' +
-          '<div class="tag-list">' + tagsHtml + '</div>' +
-        '</div>' +
-
-        '<div class="sidebar-card">' +
-          '<h3>Quick Links</h3>' +
-          '<div class="detail-actions">' +
-            '<a class="btn btn-sm btn-outline" href="index.html#contact">Discuss This Build</a>' +
-          '</div>' +
-        '</div>' +
+        '<div class="sidebar-card"><h3>Tools &amp; Stack</h3><div class="tag-list">' + tagsHtml + '</div></div>' +
+        '<div class="sidebar-card"><h3>Quick Links</h3><div class="detail-actions"><a class="btn btn-sm btn-outline" href="index.html#contact">Discuss This Build</a></div></div>' +
       '</aside>' +
     '</div>' +
 
     (galleryList.length > 0
       ? '<section class="detail-gallery" aria-label="Project gallery">' +
-          '<div class="detail-gallery-head reveal">' +
-            '<span class="section-kicker mono">Visual Evidence</span>' +
-            '<h2 class="subsection-title">Captures, Waveforms &amp; Hardware</h2>' +
-          '</div>' +
-          '<div class="detail-gallery-grid" id="detail-gallery-grid">' +
-            galleryHtml +
-          '</div>' +
+          '<div class="detail-gallery-head reveal"><span class="section-kicker mono">Visual Evidence</span><h2 class="subsection-title">Captures, Waveforms &amp; Hardware</h2></div>' +
+          '<div class="detail-gallery-grid" id="detail-gallery-grid">' + galleryHtml + '</div>' +
         '</section>'
       : "") +
 
@@ -491,6 +577,17 @@
     if (!Number.isNaN(i)) lightbox.open(i);
   });
 
+  /* LOADING STATE #8: Preload Previous / Next Case Study covers */
+  if (!saveData) {
+    [prevProject.cover, nextProject.cover].forEach((url) => {
+      if (!url) return;
+      const img = new Image();
+      img.decoding = "async";
+      img.src = url;
+    });
+  }
+
+  hydrateBlurImages(container);
   observeReveals();
   initDesktopCursor();
 })();
