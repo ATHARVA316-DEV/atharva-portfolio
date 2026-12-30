@@ -804,6 +804,7 @@
     const retryText = document.getElementById("retry-text");
     const retryNowBtn = document.getElementById("retry-now-btn");
     const retryMailtoBtn = document.getElementById("retry-mailto-btn");
+    const formSuccess = document.getElementById("form-success");
 
     const fields = {
       name: { input: form.elements.name, err: document.getElementById("err-name") },
@@ -850,7 +851,10 @@
 
     Object.keys(fields).forEach((key) => {
       if (fields[key] && fields[key].input) {
-        fields[key].input.addEventListener("input", () => setFieldError(key, ""));
+        fields[key].input.addEventListener("input", () => {
+          setFieldError(key, "");
+          if (formSuccess) formSuccess.hidden = true;
+        });
       }
     });
 
@@ -871,6 +875,11 @@
         retryAttempt = 0;
         form.reset();
         setBtnState("success", "Sent ✓");
+        /* FIX #15: Persistent inline confirmation message */
+        if (formSuccess) {
+          formSuccess.textContent = "Success! Your message was sent — I'll get back to you soon.";
+          formSuccess.hidden = false;
+        }
         showToast("Message sent! Thanks for reaching out.");
         setTimeout(() => setBtnState("idle", "Send Message"), 2000);
       } catch (_err) {
@@ -955,6 +964,11 @@
       setTimeout(() => {
         openMailto(lastPayload);
         setBtnState("success", "Draft Ready ✓");
+        /* FIX #15: Persistent inline confirmation message */
+        if (formSuccess) {
+          formSuccess.textContent = "Success! Your email draft opened in your mail app — send it whenever you're ready.";
+          formSuccess.hidden = false;
+        }
         showToast("Opening your email client with the draft ready...");
         form.reset();
         setTimeout(() => setBtnState("idle", "Send Message"), 1800);

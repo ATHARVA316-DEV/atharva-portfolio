@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Detailed engineering case study covering Problem, Solution, Process, and Results for Atharva M's portfolio." />
+  <!-- FIX #11: Descriptive meta description within 140-160 characters -->
+  <meta name="description" content="Detailed engineering case study by Atharva M covering Problem, Solution, Build Process, and Verified Results across VLSI, PCB, embedded, and Edge AI." />
   <meta name="theme-color" content="#060807" />
   <!-- FIX #2: Title + Social Preview (Open Graph / Twitter Card) + SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060807'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2310b981'/%3E%3C/svg%3E" />
@@ -97,7 +98,8 @@
     <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous image">&#8249;</button>
     <figure class="lightbox-figure" id="lightbox-figure">
       <div class="lightbox-zoom-stage" id="lightbox-zoom-stage">
-        <img id="lightbox-img" src="" alt="" decoding="async" />
+        <!-- FIX #5: Valid 1x1 transparent placeholder prevents empty src self-request -->
+        <img id="lightbox-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" decoding="async" />
       </div>
       <figcaption id="lightbox-caption"></figcaption>
     </figure>

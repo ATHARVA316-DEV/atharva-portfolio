@@ -532,6 +532,9 @@
                 </div>
               </div>
 
+              <!-- FIX #15: Persistent inline accessible form success state -->
+              <div class="form-success mono" id="form-success" role="status" aria-live="polite" hidden></div>
+
               <!-- LOADING STATE #9: Auto-Retry Countdown Banner (used when Formspree endpoint is active) -->
               <div class="retry-banner mono" id="retry-banner" role="status" aria-live="polite" hidden>
                 <span id="retry-text">Connection lost. Retrying in 3...</span>
@@ -593,7 +596,8 @@
       <div class="qv-grid">
         <div class="qv-media-col">
           <div class="qv-stage" id="qv-stage">
-            <img class="qv-img img-blur-up" id="qv-img" src="" alt="" width="800" height="500" decoding="async" />
+            <!-- FIX #5: Transparent 1x1 SVG prevents empty src self-request on initial page load -->
+            <img class="qv-img img-blur-up" id="qv-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" width="800" height="500" decoding="async" />
           </div>
           <div class="qv-caption mono" id="qv-caption"></div>
           <div class="qv-angles" id="qv-angles" role="group" aria-label="Project image angles"></div>
@@ -605,7 +609,8 @@
           <div class="qv-metrics" id="qv-metrics"></div>
           <div class="qv-cs-pair" id="qv-cs-pair"></div>
           <div class="qv-actions">
-            <a class="btn btn-primary" id="qv-detail-link" href="project.html">Full Case Study &rarr;</a>
+            <!-- FIX #5: Default link points to valid section anchor until Quick View hydrates ?id= -->
+            <a class="btn btn-primary" id="qv-detail-link" href="index.html#work">Full Case Study &rarr;</a>
             <a class="btn btn-outline" id="qv-github-link" href="https://github.com/ATHARVA316-DEV" target="_blank" rel="noopener">GitHub &#8599;</a>
           </div>
         </div>
@@ -622,7 +627,8 @@
     <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous image">&#8249;</button>
     <figure class="lightbox-figure" id="lightbox-figure">
       <div class="lightbox-zoom-stage" id="lightbox-zoom-stage">
-        <img id="lightbox-img" src="" alt="" decoding="async" />
+        <!-- FIX #5: Valid 1x1 transparent placeholder prevents empty src self-request -->
+        <img id="lightbox-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" decoding="async" />
       </div>
       <figcaption id="lightbox-caption"></figcaption>
     </figure>

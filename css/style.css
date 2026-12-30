@@ -3090,3 +3090,76 @@ textarea.form-input {
     bottom: 4.5rem;
   }
 }
+
+/* ==========================================================================
+   v5.2: 20-Point Production QA Fixes (#2 Overflow, #4 Tap Targets, #15 Success)
+   ========================================================================== */
+
+/* FIX #2: Prevent long technical identifiers from overflowing narrow viewports */
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+dd,
+figcaption,
+.featured-card,
+.archive-row,
+.sidebar-card {
+  overflow-wrap: break-word;
+}
+
+/* FIX #15: Accessible inline confirmation banner for Contact Form */
+.form-success {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-dim);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-bright);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.form-success[hidden] {
+  display: none;
+}
+
+/* FIX #4: Ensure >=44x44px comfortable tap targets on touchscreens & mobile */
+.thumb-dot {
+  position: relative;
+}
+
+@media (pointer: coarse), (max-width: 768px) {
+  .qv-close,
+  .lightbox-close,
+  .lightbox-nav {
+    width: 44px;
+    height: 44px;
+  }
+
+  .btn-sm,
+  .filter-btn,
+  .qv-trigger-btn,
+  .qv-angle-btn,
+  .archive-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-left: 0.95rem;
+    padding-right: 0.95rem;
+  }
+
+  .thumb-dots {
+    gap: 0.85rem;
+    padding: 0.45rem 0.65rem;
+  }
+
+  .thumb-dot::after {
+    content: "";
+    position: absolute;
+    inset: -18px;
+  }
+}
