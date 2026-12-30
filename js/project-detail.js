@@ -22,13 +22,14 @@
       (navigator.connection.saveData || navigator.connection.effectiveType === "2g")
   );
 
-  const PROBE_HTML =
-    '<span class="cursor-probe-content">' +
-      '<svg width="34" height="16" viewBox="0 0 34 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<path d="M1 9H7L10 9L12.5 2L16.5 14L19.5 6L22 9H33"/>' +
-      '</svg>' +
-      '<span>PROBE</span>' +
-    '</span>';
+  const TEST_POINT_HTML =
+    '<svg class="cursor-tp-svg" width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">' +
+      '<circle cx="19" cy="19" r="15.5" stroke="#34d399" stroke-width="1" stroke-dasharray="3 2.5" opacity="0.72"/>' +
+      '<circle cx="19" cy="19" r="8.5" fill="rgba(16,185,129,0.16)" stroke="#34d399" stroke-width="2.1"/>' +
+      '<circle cx="19" cy="19" r="3.2" fill="#060807" stroke="#34d399" stroke-width="1"/>' +
+      '<path d="M19 1.5V6M19 32V36.5M1.5 19H6M32 19H36.5" stroke="#34d399" stroke-width="1.2" stroke-linecap="round"/>' +
+      '<text x="31" y="7" fill="#34d399" font-family="IBM Plex Mono, monospace" font-size="6.5" font-weight="600" letter-spacing="0.06em">TP</text>' +
+    '</svg>';
 
   function esc(str) {
     return String(str)
@@ -274,7 +275,7 @@
         document.body.classList.add("cursor-view");
         document.body.classList.remove("cursor-hover");
         if (!isProbeMode) {
-          ring.innerHTML = PROBE_HTML;
+          ring.innerHTML = TEST_POINT_HTML;
           isProbeMode = true;
         }
       } else if (event.target.closest("a, button")) {

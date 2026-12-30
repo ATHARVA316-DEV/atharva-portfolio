@@ -297,81 +297,28 @@ figcaption,
     background: rgba(16, 185, 129, 0.08);
   }
 
-  /* Electronics Oscilloscope PROBE Reticle Cursor (replaces flat green VIEW dot) */
+  /* Compact 38px PCB Test Point (TP) Pad Cursor */
   body.has-custom-cursor.cursor-view .cursor-ring {
-    position: fixed;
-    width: 82px;
-    height: 82px;
-    background: rgba(6, 14, 10, 0.68);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    border: 1.5px solid var(--accent-bright);
-    box-shadow:
-      0 0 22px rgba(16, 185, 129, 0.28),
-      inset 0 0 14px rgba(16, 185, 129, 0.14);
+    width: 38px;
+    height: 38px;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
     color: var(--accent-bright);
   }
 
-  body.has-custom-cursor.cursor-view .cursor-ring::before,
-  body.has-custom-cursor.cursor-view .cursor-ring::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    background: var(--accent-bright);
-    opacity: 0.9;
-  }
-
-  /* Horizontal crosshair ticks (left/right edges) */
-  body.has-custom-cursor.cursor-view .cursor-ring::before {
-    left: -5px;
-    right: -5px;
-    top: 50%;
-    height: 1.5px;
-    transform: translateY(-50%);
-    background: linear-gradient(
-      90deg,
-      var(--accent-bright) 0 10px,
-      transparent 10px calc(100% - 10px),
-      var(--accent-bright) calc(100% - 10px) 100%
-    );
-  }
-
-  /* Vertical crosshair ticks (top/bottom edges) */
-  body.has-custom-cursor.cursor-view .cursor-ring::after {
-    top: -5px;
-    bottom: -5px;
-    left: 50%;
-    width: 1.5px;
-    transform: translateX(-50%);
-    background: linear-gradient(
-      180deg,
-      var(--accent-bright) 0 10px,
-      transparent 10px calc(100% - 10px),
-      var(--accent-bright) calc(100% - 10px) 100%
-    );
-  }
-
-  .cursor-probe-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    line-height: 1;
-    font-family: var(--font-mono);
-    font-size: 0.56rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    color: var(--accent-bright);
-  }
-
-  .cursor-probe-content svg {
+  .cursor-tp-svg {
     display: block;
-    filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.55));
+    width: 38px;
+    height: 38px;
+    overflow: visible;
+    filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.45));
   }
 
   body.has-custom-cursor.cursor-view .cursor-dot {
-    opacity: 0;
+    opacity: 1;
+    width: 4px;
+    height: 4px;
   }
 }
 
