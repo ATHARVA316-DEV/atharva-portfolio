@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Detailed engineering breakdown, metrics, architecture, and gallery for Atharva M's portfolio project." />
+  <meta name="theme-color" content="#090c0a" />
+  <title>Project Details — Atharva M</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#project-main">Skip to project details</a>
+
+  <!-- Header / Navbar -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Atharva M Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">ATHARVA M</span>
+        <span class="brand-tag">// ECE</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html#home">Home</a>
+        <a class="nav-link" href="index.html#about">About</a>
+        <a class="nav-link active" href="index.html#projects">Projects</a>
+        <a class="nav-link" href="index.html#gallery">Lab Gallery</a>
+        <a class="nav-link" href="index.html#contact">Contact</a>
+        <a class="btn btn-sm btn-outline resume-link" href="assets/Atharva_M_Resume.pdf" data-resume-link="true" target="_blank" rel="noopener">
+          Resume
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="project-main" class="detail-main">
+    <div class="container" id="project-container">
+      <!-- Populated dynamically by js/project-detail.js -->
+      <div class="detail-loading mono">Loading project details&hellip;</div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        &copy; <span id="current-year">2026</span> <strong>Atharva M</strong>. Built with HTML, CSS &amp; minimal JavaScript.
+      </p>
+      <div class="footer-links mono">
+        <a href="index.html#projects">&larr; All Projects</a>
+        <a href="https://github.com/ATHARVA316-DEV" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/atharva-m-73770b333/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image preview">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous image">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Next image">&#8250;</button>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/projects-data.js"></script>
+  <script src="js/project-detail.js"></script>
+</body>
+</html>
