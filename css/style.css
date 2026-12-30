@@ -16,10 +16,10 @@
   --border-strong: rgba(52, 211, 153, 0.28);
   --border-hover: rgba(52, 211, 153, 0.55);
 
-  /* Typography Colors */
+  /* FIX #4 & #9: Consistent grey hue with WCAG AA >= 4.5:1 contrast */
   --text: #f3f7f4;
   --text-muted: #9aaea2;
-  --text-subtle: #66796e;
+  --text-subtle: #82998c;
 
   /* Refined Emerald Accent */
   --accent: #10b981;
@@ -54,10 +54,12 @@
   box-sizing: border-box;
 }
 
+/* FIX #12: Use overflow-x: clip so sticky sidebar works and mobile never scrolls sideways */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 20px);
   background: var(--bg);
+  overflow-x: clip;
 }
 
 body {
@@ -69,7 +71,7 @@ body {
   background-color: var(--bg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
   opacity: 0;
   transition: opacity 240ms var(--ease-out);
 }
@@ -152,8 +154,25 @@ button {
   padding: 0 1.75rem;
 }
 
+/* FIX #7: Slashed zero for crisp technical / code readability */
+.mono,
+code,
+.tag {
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-feature-settings: "zero" 1;
+}
+
 .mono {
   font-family: var(--font-mono);
+}
+
+/* FIX #17: Hang quotation marks cleanly outside text boxes */
+p,
+blockquote,
+figcaption,
+.hero-intro,
+.detail-summary {
+  hanging-punctuation: first last;
 }
 
 .serif-italic {
@@ -220,6 +239,7 @@ button {
    Custom Desktop Cursor (Hidden on touch / mobile devices)
    ========================================================================== */
 
+/* FIX #3: GPU-composited cursor movement via transform (60fps, zero layout thrash) */
 .cursor-dot,
 .cursor-ring {
   display: none;
@@ -228,7 +248,8 @@ button {
   left: 0;
   pointer-events: none;
   z-index: 1200;
-  transform: translate(-50%, -50%);
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+  will-change: transform;
   border-radius: 50%;
 }
 
@@ -429,10 +450,11 @@ button {
   transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
+/* FIX #16: Colored emerald-tinted shadow instead of muddy black */
 .site-header.scrolled {
   background: rgba(6, 8, 7, 0.9);
   border-bottom-color: rgba(255, 255, 255, 0.11);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.14);
 }
 
 .nav-inner {
@@ -482,12 +504,14 @@ button {
   border-radius: 999px;
 }
 
+/* FIX #5: Button / nav labels never wrap to 2 lines */
 .nav-link {
   font-size: 0.86rem;
   font-weight: 500;
   color: var(--text-muted);
   padding: 0.44rem 0.95rem;
   border-radius: 999px;
+  white-space: nowrap;
   transition: color var(--transition), background-color var(--transition);
 }
 
@@ -553,12 +577,13 @@ button {
   overflow: hidden;
 }
 
+/* FIX #6: Soft multi-stop radial gradients prevent dark-mode banding */
 .hero-ambient {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 52% 45% at 72% 28%, rgba(16, 185, 129, 0.11), transparent 70%),
-    radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.05), transparent 55%);
+    radial-gradient(ellipse 56% 48% at 72% 28%, rgba(16, 185, 129, 0.10) 0%, rgba(16, 185, 129, 0.04) 40%, transparent 78%),
+    radial-gradient(circle 420px at 14% 84%, rgba(16, 185, 129, 0.05) 0%, rgba(16, 185, 129, 0.015) 45%, transparent 80%);
   pointer-events: none;
 }
 
@@ -714,31 +739,7 @@ button {
   }
 }
 
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  padding: 0.36rem 0.9rem;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 0.76rem;
-  color: var(--text-muted);
-  margin-bottom: 2rem;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-bright);
-  box-shadow: 0 0 10px var(--accent);
-}
-
-.badge-sep {
-  color: var(--text-subtle);
-}
+/* FIX #4: Removed dead unused v2 eyebrow badge CSS rules */
 
 .hero-title {
   margin: 0 0 1.25rem;
@@ -814,7 +815,7 @@ button {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   will-change: transform;
-  transition: transform 140ms linear;
+  /* FIX #3: Removed competing transition on scroll-driven parallax */
 }
 
 @media (max-width: 840px) {
@@ -1000,10 +1001,11 @@ button {
   flex: 1;
 }
 
+/* FIX #4: Use consistent surface token */
 .featured-thumb-wrap {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: #080b09;
+  background: var(--bg-alt);
   border-bottom: 1px solid var(--border);
   overflow: hidden;
 }
@@ -1156,6 +1158,7 @@ button {
   gap: 0.5rem;
 }
 
+/* FIX #5: Filter button labels stay on one line */
 .filter-btn {
   display: inline-flex;
   align-items: center;
@@ -1168,6 +1171,7 @@ button {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--border);
   border-radius: 999px;
+  white-space: nowrap;
   transition: all var(--transition);
 }
 
@@ -1195,12 +1199,13 @@ button {
   border-top: 1px solid var(--border);
 }
 
+/* FIX #1: Line everything up flush with the .container vertical rail */
 .archive-row {
   display: grid;
   grid-template-columns: 42px 84px minmax(0, 1.5fr) 140px minmax(0, 1fr) auto;
   gap: 1.25rem;
   align-items: center;
-  padding: 1.05rem 0.75rem;
+  padding: 1.1rem 0;
   border-bottom: 1px solid var(--border);
   transition: background-color var(--transition), border-color var(--transition);
 }
@@ -1226,13 +1231,14 @@ button {
   color: var(--text-subtle);
 }
 
+/* FIX #4: Consistent surface token */
 .archive-thumb-wrap {
   width: 84px;
   aspect-ratio: 16 / 10;
   border-radius: 6px;
   overflow: hidden;
   border: 1px solid var(--border);
-  background: #080b09;
+  background: var(--bg-alt);
 }
 
 .archive-thumb {
@@ -1300,12 +1306,14 @@ button {
   transition: color var(--transition);
 }
 
+/* FIX #5: CTA stays on one line */
 .archive-cta {
   color: var(--accent-bright);
   padding: 0.4rem 0.8rem;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
   background: var(--accent-dim);
+  white-space: nowrap;
   transition: all var(--transition);
 }
 
@@ -1506,11 +1514,12 @@ button {
   padding: 0;
 }
 
+/* FIX #4: Consistent surface token */
 .gallery-img-wrap {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #080b09;
+  background: var(--bg-alt);
 }
 
 .gallery-img {
@@ -1722,10 +1731,121 @@ textarea.form-input {
   line-height: 1.55;
 }
 
+/* FIX #11: Never strip keyboard focus outline */
 .form-input:focus {
-  outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.form-input:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+/* FIX #14: Written inline error text with high contrast */
+.form-input[aria-invalid="true"] {
+  border-color: #f87171;
+}
+
+.field-error {
+  display: block;
+  min-height: 0;
+  font-size: 0.72rem;
+  color: #f87171;
+  line-height: 1.4;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+/* FIX #15: Skeleton loader wireframes prevent layout jump */
+.skeleton-card {
+  grid-column: span 6;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.skeleton-card.span-wide {
+  grid-column: span 7;
+}
+
+.skeleton-card.span-narrow {
+  grid-column: span 5;
+}
+
+.skeleton-body {
+  padding: 1.5rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skeleton-block {
+  background: linear-gradient(
+    90deg,
+    var(--surface) 0%,
+    var(--surface-elevated) 50%,
+    var(--surface) 100%
+  );
+  background-size: 200% 100%;
+  border-radius: var(--radius-sm);
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-media {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+
+.skeleton-title {
+  height: 1.4rem;
+  width: 68%;
+}
+
+.skeleton-line {
+  height: 0.95rem;
+  width: 88%;
+}
+
+.skeleton-detail {
+  display: block;
+}
+
+.skeleton-breadcrumb {
+  height: 0.85rem;
+  width: 240px;
+  margin-bottom: 2rem;
+}
+
+.skeleton-heading {
+  height: 3rem;
+  width: min(560px, 90%);
+  margin-bottom: 1rem;
+}
+
+.skeleton-hero-media {
+  height: 360px;
+  margin: 2.25rem 0 1.75rem;
+  border-radius: var(--radius-lg);
+}
+
+.skeleton-metric {
+  height: 76px;
+  border-radius: var(--radius-md);
+}
+
+@keyframes skeletonShimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block {
+    animation: none !important;
+  }
 }
 
 .form-actions {
@@ -2219,6 +2339,7 @@ textarea.form-input {
   }
 }
 
+/* FIX #16: Colored emerald-tinted shadow instead of plain black */
 .toast {
   position: fixed;
   bottom: 1.5rem;
@@ -2232,7 +2353,7 @@ textarea.form-input {
   border-radius: var(--radius-sm);
   color: var(--text);
   font-size: 0.82rem;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 14px 36px rgba(16, 185, 129, 0.20);
 }
 
 .toast[hidden] {
@@ -2368,7 +2489,10 @@ textarea.form-input {
 
   .featured-card,
   .featured-card.span-wide,
-  .featured-card.span-narrow {
+  .featured-card.span-narrow,
+  .skeleton-card,
+  .skeleton-card.span-wide,
+  .skeleton-card.span-narrow {
     grid-column: 1 / -1;
   }
 
@@ -2423,5 +2547,16 @@ textarea.form-input {
     right: 1rem;
     bottom: 1rem;
     text-align: center;
+  }
+}
+
+/* FIX #12: Tight mobile scaling prevents side-scroll on 320px-375px screens */
+@media (max-width: 600px) {
+  .hero-title .serif-italic {
+    font-size: clamp(1.7rem, 6.6vw, 2.3rem);
+  }
+
+  .kinetic-wrap {
+    white-space: normal;
   }
 }

@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Atharva M — ECE student in Bengaluru engineering 45nm/90nm VLSI silicon, custom KiCad PCBs, embedded ESP32/STM32 hardware, EV electronics, and Edge AI." />
   <meta name="theme-color" content="#060807" />
+  <!-- FIX #2: Title + Social Preview (Open Graph / Twitter Card) + SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060807'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2310b981'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Atharva M — Hardware, VLSI &amp; Edge AI Portfolio" />
+  <meta property="og:description" content="ECE student at PES University engineering 45nm/90nm VLSI silicon, custom KiCad PCBs, embedded ESP32/STM32 systems, EV electronics, and Edge AI." />
+  <meta property="og:url" content="https://atharva316-dev.github.io/atharva-portfolio/" />
+  <meta property="og:image" content="https://atharva316-dev.github.io/atharva-portfolio/assets/atharva-hero-portrait.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Atharva M — Hardware, VLSI &amp; Edge AI Portfolio" />
+  <meta name="twitter:description" content="45nm/90nm VLSI, custom KiCad PCBs, embedded ESP32/STM32 firmware, EV electronics, and Edge AI case studies." />
+  <meta name="twitter:image" content="https://atharva316-dev.github.io/atharva-portfolio/assets/atharva-hero-portrait.png" />
   <title>Atharva M — Hardware, VLSI &amp; Edge AI</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -185,8 +196,22 @@
           </p>
         </div>
 
+        <!-- FIX #15: Skeleton loaders prevent layout jump before JS renders -->
         <div class="featured-grid" id="featured-grid" aria-live="polite">
-          <!-- Populated dynamically by js/main.js -->
+          <div class="skeleton-card span-wide" aria-hidden="true">
+            <div class="skeleton-block skeleton-media"></div>
+            <div class="skeleton-body">
+              <div class="skeleton-block skeleton-title"></div>
+              <div class="skeleton-block skeleton-line"></div>
+            </div>
+          </div>
+          <div class="skeleton-card span-narrow" aria-hidden="true">
+            <div class="skeleton-block skeleton-media"></div>
+            <div class="skeleton-body">
+              <div class="skeleton-block skeleton-title"></div>
+              <div class="skeleton-block skeleton-line"></div>
+            </div>
+          </div>
         </div>
 
         <!-- Complete Archive of All 15 Projects -->
@@ -463,15 +488,18 @@
             <p class="contact-form-sub">Drafts a pre-filled message straight to my inbox (no account or signup required).</p>
 
             <form id="contact-form" novalidate>
+              <!-- FIX #14: Accessible written inline field error messages -->
               <div class="form-grid">
                 <div class="form-group">
                   <label class="form-label" for="cf-name">Name</label>
-                  <input class="form-input" id="cf-name" name="name" type="text" placeholder="Your name" required autocomplete="name" />
+                  <input class="form-input" id="cf-name" name="name" type="text" placeholder="Your name" required autocomplete="name" aria-describedby="err-name" />
+                  <span class="field-error mono" id="err-name" role="alert"></span>
                 </div>
 
                 <div class="form-group">
                   <label class="form-label" for="cf-email">Email</label>
-                  <input class="form-input" id="cf-email" name="email" type="email" placeholder="you@company.com" required autocomplete="email" />
+                  <input class="form-input" id="cf-email" name="email" type="email" placeholder="you@company.com" required autocomplete="email" aria-describedby="err-email" />
+                  <span class="field-error mono" id="err-email" role="alert"></span>
                 </div>
 
                 <div class="form-group full">
@@ -486,7 +514,8 @@
 
                 <div class="form-group full">
                   <label class="form-label" for="cf-message">Message</label>
-                  <textarea class="form-input" id="cf-message" name="message" placeholder="Tell me about the project, team, or role..." required></textarea>
+                  <textarea class="form-input" id="cf-message" name="message" placeholder="Tell me about the project, team, or role..." required aria-describedby="err-message"></textarea>
+                  <span class="field-error mono" id="err-message" role="alert"></span>
                 </div>
               </div>
 

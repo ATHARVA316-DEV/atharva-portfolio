@@ -173,8 +173,8 @@
       if (event.pointerType !== "mouse") return;
       mx = event.clientX;
       my = event.clientY;
-      dot.style.left = mx + "px";
-      dot.style.top = my + "px";
+      /* FIX #3: GPU translate3d instead of left/top layout thrash */
+      dot.style.transform = "translate3d(" + mx + "px, " + my + "px, 0) translate(-50%, -50%)";
       document.body.classList.add("cursor-active");
     });
 
@@ -200,8 +200,8 @@
     function tick() {
       rx += (mx - rx) * 0.16;
       ry += (my - ry) * 0.16;
-      ring.style.left = rx + "px";
-      ring.style.top = ry + "px";
+      /* FIX #3: GPU translate3d for smooth 60fps ring tracking */
+      ring.style.transform = "translate3d(" + rx.toFixed(1) + "px, " + ry.toFixed(1) + "px, 0) translate(-50%, -50%)";
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);

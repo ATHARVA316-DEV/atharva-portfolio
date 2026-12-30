@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Detailed engineering case study covering Problem, Solution, Process, and Results for Atharva M's portfolio." />
   <meta name="theme-color" content="#060807" />
+  <!-- FIX #2: Title + Social Preview (Open Graph / Twitter Card) + SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060807'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2310b981'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Engineering Case Study — Atharva M" />
+  <meta property="og:description" content="Problem, Solution, Process, and Results breakdown from Atharva M's VLSI, PCB, embedded, and Edge AI portfolio." />
+  <meta property="og:url" content="https://atharva316-dev.github.io/atharva-portfolio/project.html" />
+  <meta property="og:image" content="https://atharva316-dev.github.io/atharva-portfolio/assets/atharva-hero-portrait.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Engineering Case Study — Atharva M" />
+  <meta name="twitter:description" content="Problem, Solution, Process, and Results breakdown from Atharva M's hardware &amp; AI portfolio." />
+  <meta name="twitter:image" content="https://atharva316-dev.github.io/atharva-portfolio/assets/atharva-hero-portrait.png" />
   <title>Case Study — Atharva M</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,8 +57,20 @@
   </header>
 
   <main id="project-main" class="detail-main">
+    <!-- FIX #15: Skeleton wireframe avoids layout jump while case study hydrates -->
     <div class="container" id="project-container">
-      <div class="detail-loading mono">Loading case study&hellip;</div>
+      <div class="skeleton-detail" aria-hidden="true">
+        <div class="skeleton-block skeleton-breadcrumb"></div>
+        <div class="skeleton-block skeleton-heading"></div>
+        <div class="skeleton-block skeleton-line"></div>
+        <div class="skeleton-block skeleton-hero-media"></div>
+        <div class="metrics-bar">
+          <div class="skeleton-block skeleton-metric"></div>
+          <div class="skeleton-block skeleton-metric"></div>
+          <div class="skeleton-block skeleton-metric"></div>
+          <div class="skeleton-block skeleton-metric"></div>
+        </div>
+      </div>
     </div>
   </main>
 

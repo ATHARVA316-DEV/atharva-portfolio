@@ -462,10 +462,31 @@
     });
   }
 
-  /* Simple Contact Form (mailto handoff or optional Formspree endpoint) */
+  /* FIX #14: Clear written inline validation error messages for every field */
   function initContactForm() {
     const form = document.getElementById("contact-form");
     if (!form) return;
+
+    const fields = {
+      name: { input: form.elements.name, err: document.getElementById("err-name") },
+      email: { input: form.elements.email, err: document.getElementById("err-email") },
+      message: { input: form.elements.message, err: document.getElementById("err-message") }
+    };
+
+    function setFieldError(key, msg) {
+      const f = fields[key];
+      if (!f || !f.input || !f.err) return;
+      f.err.textContent = msg;
+      if (msg) f.input.setAttribute("aria-invalid", "true");
+      else f.input.removeAttribute("aria-invalid");
+    }
+
+    Object.keys(fields).forEach((key) => {
+      const f = fields[key];
+      if (f && f.input) {
+        f.input.addEventListener("input", () => setFieldError(key, ""));
+      }
+    });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -474,8 +495,38 @@
       const topic = form.elements.topic.value || "Portfolio Inquiry";
       const message = (form.elements.message.value || "").trim();
 
-      if (!name || !email || !message) {
-        showToast("Please fill in your name, email, and message.");
+      let firstInvalid = null;
+      if (!name) {
+        setFieldError("name", "Name is required.");
+        firstInvalid = firstInvalid || fields.name.input;
+      } else {
+        setFieldError("name", "");
+      }
+
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!email) {
+        setFieldError("email", "Email address is required.");
+        firstInvalid = firstInvalid || fields.email.input;
+      } else if (!emailOk) {
+        setFieldError("email", "Please enter a valid email address (e.g. you@domain.com).");
+        firstInvalid = firstInvalid || fields.email.input;
+      } else {
+        setFieldError("email", "");
+      }
+
+      if (!message) {
+        setFieldError("message", "Message is required.");
+        firstInvalid = firstInvalid || fields.message.input;
+      } else if (message.length < 10) {
+        setFieldError("message", "Please write at least 10 characters so I know how to help.");
+        firstInvalid = firstInvalid || fields.message.input;
+      } else {
+        setFieldError("message", "");
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        showToast("Please fix the highlighted form fields.");
         return;
       }
 
@@ -521,8 +572,8 @@
         if (event.pointerType !== "mouse") return;
         mx = event.clientX;
         my = event.clientY;
-        dot.style.left = mx + "px";
-        dot.style.top = my + "px";
+        /* FIX #3: GPU translate3d instead of left/top layout thrash */
+        dot.style.transform = "translate3d(" + mx + "px, " + my + "px, 0) translate(-50%, -50%)";
         document.body.classList.add("cursor-active");
       });
 
@@ -550,8 +601,8 @@
       function tick() {
         rx += (mx - rx) * 0.16;
         ry += (my - ry) * 0.16;
-        ring.style.left = rx + "px";
-        ring.style.top = ry + "px";
+        /* FIX #3: GPU translate3d for smooth 60fps ring tracking */
+        ring.style.transform = "translate3d(" + rx.toFixed(1) + "px, " + ry.toFixed(1) + "px, 0) translate(-50%, -50%)";
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
