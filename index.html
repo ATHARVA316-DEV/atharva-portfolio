@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Atharva M — ECE student in Bengaluru building 45nm/90nm VLSI silicon, custom KiCad PCBs, embedded ESP32/STM32 systems, EV electronics, and Edge AI." />
-  <meta name="theme-color" content="#090c0a" />
-  <title>Atharva M — Hardware, VLSI &amp; Edge AI Portfolio</title>
+  <meta name="description" content="Atharva M — ECE student in Bengaluru engineering 45nm/90nm VLSI silicon, custom KiCad PCBs, embedded ESP32/STM32 hardware, EV electronics, and Edge AI." />
+  <meta name="theme-color" content="#060807" />
+  <title>Atharva M — Hardware, VLSI &amp; Edge AI</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -33,11 +33,11 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
         <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#work">Work</a>
         <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#projects">Projects</a>
-        <a class="nav-link" href="#gallery">Lab Gallery</a>
+        <a class="nav-link" href="#gallery">Lab</a>
         <a class="nav-link" href="#contact">Contact</a>
-        <a class="btn btn-sm btn-outline resume-link" href="assets/Atharva_M_Resume.pdf" data-resume-link="true" target="_blank" rel="noopener">
+        <a class="btn btn-sm btn-outline nav-resume resume-link" href="assets/Atharva_M_Resume.pdf" data-resume-link="true" target="_blank" rel="noopener">
           Resume
         </a>
       </nav>
@@ -47,41 +47,38 @@
   <main id="main">
     <!-- Hero Section -->
     <section class="hero" id="home">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-ambient" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-content">
-          <div class="hero-badge">
+          <div class="hero-eyebrow reveal">
             <span class="status-dot" aria-hidden="true"></span>
             <span class="mono" data-config="location">Bengaluru, India</span>
             <span class="badge-sep" aria-hidden="true">&middot;</span>
-            <span class="mono">Open to Internships &amp; Collabs</span>
+            <span class="mono">Hardware, VLSI &amp; Edge AI</span>
           </div>
 
-          <h1 class="hero-title">
-            HI, I'M <span class="text-accent">ATHARVA M</span>
+          <h1 class="hero-title reveal" style="--reveal-delay: 60ms">
+            HI, I'M ATHARVA M
+            <span class="serif-italic">from silicon to real-world systems.</span>
           </h1>
 
-          <p class="hero-role mono" data-config="role">
-            ECE Student &middot; VLSI, Embedded Hardware &amp; Edge AI
-          </p>
-
-          <p class="hero-tagline" data-config="tagline">
+          <p class="hero-intro reveal" style="--reveal-delay: 120ms" data-config="tagline">
             I build from 45nm silicon and custom PCBs to embedded firmware and Edge AI.
           </p>
 
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">
-              View Projects
+          <div class="hero-actions reveal" style="--reveal-delay: 180ms">
+            <a class="btn btn-primary magnetic" href="#work">
+              View Work
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <a class="btn btn-outline" href="#contact">Contact Me</a>
+            <a class="btn btn-outline magnetic" href="#contact">Contact Me</a>
             <a class="btn btn-ghost resume-link" href="assets/Atharva_M_Resume.pdf" data-resume-link="true" target="_blank" rel="noopener">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download Resume
+              Resume PDF
             </a>
           </div>
 
-          <div class="hero-stats" aria-label="Engineering highlights">
+          <div class="hero-stats reveal" style="--reveal-delay: 240ms" aria-label="Engineering highlights">
             <div class="stat-item">
               <span class="stat-value mono">36+</span>
               <span class="stat-label">GitHub Repos</span>
@@ -92,29 +89,27 @@
             </div>
             <div class="stat-item">
               <span class="stat-value mono">15</span>
-              <span class="stat-label">Featured Builds</span>
+              <span class="stat-label">Case Studies</span>
             </div>
             <div class="stat-item">
               <span class="stat-value mono">Team Haya</span>
-              <span class="stat-label">EV Motorsport</span>
+              <span class="stat-label">EV &amp; SEVC</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-visual">
+        <div class="hero-visual reveal" style="--reveal-delay: 140ms">
           <div class="portrait-frame">
-            <div class="portrait-corner portrait-tl" aria-hidden="true"></div>
-            <div class="portrait-corner portrait-tr" aria-hidden="true"></div>
-            <div class="portrait-corner portrait-bl" aria-hidden="true"></div>
-            <div class="portrait-corner portrait-br" aria-hidden="true"></div>
-            <img
-              src="assets/atharva-hero-portrait.png"
-              alt="Atharva M presenting during an engineering session"
-              class="hero-portrait"
-              width="420"
-              height="520"
-              loading="eager"
-            />
+            <div class="portrait-img-wrap">
+              <img
+                src="assets/atharva-hero-portrait.png"
+                alt="Atharva M presenting during an engineering session"
+                class="hero-portrait"
+                width="420"
+                height="525"
+                loading="eager"
+              />
+            </div>
             <div class="portrait-meta mono">
               <span>12.9716&deg; N, 77.5946&deg; E</span>
               <span class="text-accent">SYS.ONLINE</span>
@@ -124,19 +119,63 @@
       </div>
     </section>
 
-    <!-- About Section -->
-    <section class="section" id="about">
+    <!-- Work Section: Asymmetric Featured Showcase (Top 6) + Filterable Archive (All 15) -->
+    <section class="section" id="work">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker mono">01 // ABOUT</span>
-          <h2 class="section-title">Hardware-First Engineer Across the Full Stack</h2>
+        <div class="section-header reveal">
+          <span class="section-kicker mono">01 // Selected Work</span>
+          <h2 class="section-title">Flagship <span class="serif-italic">Builds</span></h2>
           <p class="section-subtitle">
-            From transistor-level CMOS layout and synthesized RTL to custom KiCad PCBs, embedded firmware, and real-time Edge AI.
+            Six deep-dive hardware, silicon, EV, and Edge AI builds—each opening a full Problem &rarr; Solution &rarr; Process &rarr; Results case study.
+          </p>
+        </div>
+
+        <div class="featured-grid" id="featured-grid" aria-live="polite">
+          <!-- Populated dynamically by js/main.js -->
+        </div>
+
+        <!-- Complete Archive of All 15 Projects -->
+        <div class="archive-block" id="projects">
+          <div class="archive-head reveal">
+            <div>
+              <span class="section-kicker mono">01.B // Complete Index</span>
+              <h3 class="subsection-title">All Engineering Projects</h3>
+            </div>
+            <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by category">
+              <button class="filter-btn active" type="button" data-filter="all">All <span class="filter-count" id="count-all">15</span></button>
+              <button class="filter-btn" type="button" data-filter="vlsi">VLSI &amp; Silicon <span class="filter-count" id="count-vlsi">3</span></button>
+              <button class="filter-btn" type="button" data-filter="hardware">PCB &amp; Embedded <span class="filter-count" id="count-hardware">8</span></button>
+              <button class="filter-btn" type="button" data-filter="ai">AI &amp; Robotics <span class="filter-count" id="count-ai">4</span></button>
+            </div>
+          </div>
+
+          <div class="archive-list" id="archive-list" aria-live="polite">
+            <!-- Populated dynamically by js/main.js -->
+          </div>
+
+          <div class="projects-more reveal">
+            <a class="btn btn-outline magnetic" href="https://github.com/ATHARVA316-DEV?tab=repositories" target="_blank" rel="noopener">
+              Explore All 36+ Repos on GitHub
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker mono">02 // About</span>
+          <h2 class="section-title">Engineering Across <span class="serif-italic">Every Layer</span></h2>
+          <p class="section-subtitle">
+            From 45nm CMOS layout and synthesized AXI4/DDR4 RTL to hand-etched PCBs, embedded firmware, and on-device machine learning.
           </p>
         </div>
 
         <div class="about-grid">
-          <div class="about-media">
+          <div class="about-media reveal">
             <figure class="media-card">
               <img
                 src="assets/atharva-pesu-pcb-lab.png"
@@ -144,17 +183,17 @@
                 loading="lazy"
               />
               <figcaption class="media-caption mono">
-                PES University Lab &mdash; Preparing a single-layer PCB fabrication mask
+                PES University Lab &mdash; Single-layer PCB toner-transfer prep
               </figcaption>
             </figure>
           </div>
 
-          <div class="about-copy">
+          <div class="about-copy reveal" style="--reveal-delay: 80ms">
             <p>
-              I'm <strong>Atharva M</strong>, an Electronics &amp; Communication Engineering student based in <strong>Bengaluru, India</strong>. I enjoy working close to the metal and understanding the entire stack&mdash;whether that means closing timing on a DDR4 memory controller in Cadence Genus, routing a custom KiCad PCB and etching it by hand, or deploying a 4.47&nbsp;KB PyTorch TinyML model onto an ESP32-S3.
+              I'm <strong>Atharva M</strong>, an Electronics &amp; Communication Engineering student in <strong>Bengaluru, India</strong>. I love working close to the hardware—whether that means closing timing on a DDR4 controller in Cadence Genus, fabricating a custom KiCad board, or running a 4.47&nbsp;KB TinyML model on an ESP32-S3.
             </p>
             <p>
-              Outside coursework and open-source tooling, I serve as a Student Teaching Assistant (STAP) at the <strong>Joy of Engineering Lab (JoEL)</strong> and contribute to <strong>Team Haya Off-Roading</strong>'s electric off-road buggy—spanning UART/CAN communication links, low-voltage hardware, and a real-time EV dashboard.
+              Beyond coursework and open-source tools, I serve as a Student Teaching Assistant (STAP) at the <strong>Joy of Engineering Lab (JoEL)</strong> and build electrical systems for <strong>Team Haya Off-Roading</strong>'s electric buggy—spanning UART/CAN communication links, low-voltage hardware, and a real-time EV dashboard.
             </p>
 
             <div class="timeline" aria-label="Education and Experience">
@@ -167,7 +206,7 @@
                   </div>
                   <p class="timeline-role">B.Tech in Electronics &amp; Communication Engineering</p>
                   <p class="timeline-desc">
-                    Hands-on lab work spanning Cadence Virtuoso 45nm CMOS, Xcelium/Genus digital ASIC flow, Xilinx Artix-7 FPGA prototyping, DSP, and computer networks.
+                    Hands-on labs spanning Cadence Virtuoso 45nm CMOS, Xcelium/Genus digital ASIC flow, Xilinx Artix-7 FPGA prototyping, DSP, and computer networks.
                   </p>
                 </div>
               </article>
@@ -209,7 +248,7 @@
                   </div>
                   <p class="timeline-role">Independent Engineering Projects</p>
                   <p class="timeline-desc">
-                    Building open-source AXI4/DDR4 RTL cores, KiCad 9 EMI &amp; fabrication plugins, ESP32/STM32 embedded systems, PPO reinforcement learning controllers, and bio-inspired SLAM sims.
+                    Shipping AXI4/DDR4 RTL cores, KiCad 9 EMI &amp; fabrication plugins, ESP32/STM32 systems, PPO reinforcement learning controllers, and bio-inspired SLAM simulations.
                   </p>
                 </div>
               </article>
@@ -217,55 +256,54 @@
           </div>
         </div>
 
-        <!-- Skills Grid -->
-        <div class="skills-block">
+        <!-- Skills Grid with crisp inline SVG icons -->
+        <div class="skills-block reveal">
           <div class="subsection-head">
-            <h3 class="subsection-title">Technical Stack &amp; Skills</h3>
+            <h3 class="subsection-title">Technical Stack &amp; Capabilities</h3>
             <span class="mono muted">4 Domains &middot; Lab-Verified</span>
           </div>
           <div class="skills-grid">
             <div class="skill-card">
-              <div class="skill-card-head">
-                <span class="skill-index mono">01</span>
-                <h4>VLSI &amp; FPGA</h4>
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
               </div>
+              <h4>VLSI &amp; FPGA</h4>
               <div class="tag-list">
                 <span class="tag">Verilog</span>
                 <span class="tag">SystemVerilog</span>
                 <span class="tag">Cadence Virtuoso</span>
-                <span class="tag">Cadence Xcelium</span>
-                <span class="tag">Cadence Genus</span>
-                <span class="tag">AMBA AXI4 / AXI4-Lite</span>
+                <span class="tag">Xcelium / Genus</span>
+                <span class="tag">AXI4 / AXI4-Lite</span>
                 <span class="tag">DDR4</span>
-                <span class="tag">Xilinx Artix-7 (Basys 3)</span>
+                <span class="tag">Artix-7 Basys 3</span>
               </div>
             </div>
 
             <div class="skill-card">
-              <div class="skill-card-head">
-                <span class="skill-index mono">02</span>
-                <h4>PCB &amp; Embedded</h4>
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg>
               </div>
+              <h4>PCB &amp; Embedded</h4>
               <div class="tag-list">
                 <span class="tag">KiCad 9</span>
                 <span class="tag">ESP32 / ESP32-S3</span>
-                <span class="tag">STM32 (ARM Cortex-M4)</span>
+                <span class="tag">STM32 Cortex-M4</span>
                 <span class="tag">Arduino / PlatformIO</span>
+                <span class="tag">UART / CAN</span>
                 <span class="tag">ANSYS EM</span>
                 <span class="tag">MATLAB DSP</span>
-                <span class="tag">Tektronix Oscilloscope</span>
               </div>
             </div>
 
             <div class="skill-card">
-              <div class="skill-card-head">
-                <span class="skill-index mono">03</span>
-                <h4>Edge AI &amp; Robotics</h4>
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.5 7.2 6.5 15.8M13.5 7.2l4 8.6M7.5 18h9"/></svg>
               </div>
+              <h4>Edge AI &amp; Robotics</h4>
               <div class="tag-list">
                 <span class="tag">PyTorch</span>
                 <span class="tag">TinyML (C Inference)</span>
-                <span class="tag">RL (PPO / Gymnasium)</span>
+                <span class="tag">PPO / Gymnasium</span>
                 <span class="tag">OpenCV</span>
                 <span class="tag">Open3D</span>
                 <span class="tag">PyBullet SLAM</span>
@@ -273,10 +311,10 @@
             </div>
 
             <div class="skill-card">
-              <div class="skill-card-head">
-                <span class="skill-index mono">04</span>
-                <h4>Software &amp; Tools</h4>
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
               </div>
+              <h4>Software &amp; Systems</h4>
               <div class="tag-list">
                 <span class="tag">C</span>
                 <span class="tag">C++</span>
@@ -292,51 +330,19 @@
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section class="section section-alt" id="projects">
-      <div class="container">
-        <div class="section-header section-header-row">
-          <div>
-            <span class="section-kicker mono">02 // PROJECTS</span>
-            <h2 class="section-title">Selected Engineering Builds</h2>
-            <p class="section-subtitle">
-              Click any card to open its full engineering breakdown, metrics, gallery, and GitHub links.
-            </p>
-          </div>
-          <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by category">
-            <button class="filter-btn active" type="button" data-filter="all">All <span class="filter-count" id="count-all">15</span></button>
-            <button class="filter-btn" type="button" data-filter="vlsi">VLSI &amp; Silicon <span class="filter-count" id="count-vlsi">3</span></button>
-            <button class="filter-btn" type="button" data-filter="hardware">PCB &amp; Embedded <span class="filter-count" id="count-hardware">8</span></button>
-            <button class="filter-btn" type="button" data-filter="ai">AI &amp; Robotics <span class="filter-count" id="count-ai">4</span></button>
-          </div>
-        </div>
-
-        <div class="projects-grid" id="projects-grid" aria-live="polite">
-          <!-- Populated dynamically by js/main.js from js/projects-data.js -->
-        </div>
-
-        <div class="projects-more">
-          <a class="btn btn-outline" href="https://github.com/ATHARVA316-DEV?tab=repositories" target="_blank" rel="noopener">
-            Browse All 36+ Repos on GitHub
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- Hardware & Lab Photo Gallery -->
     <section class="section" id="gallery">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker mono">03 // LAB GALLERY</span>
-          <h2 class="section-title">Benchtop, Silicon &amp; Workshop Snapshots</h2>
+        <div class="section-header reveal">
+          <span class="section-kicker mono">03 // Lab &amp; Workshop</span>
+          <h2 class="section-title">Benchtop <span class="serif-italic">Snapshots</span></h2>
           <p class="section-subtitle">
-            Real photos from lab benches, PCB fabrication runs, EV workshop integration, and robotics events. Click any image to inspect full size.
+            Oscilloscopes, FPGA kits, 45nm silicon layouts, etched copper PCBs, and workshop integration. Tap or click any photo to inspect full size—swipe on mobile.
           </p>
         </div>
 
         <div class="gallery-grid" id="gallery-grid">
-          <!-- Populated dynamically by js/main.js from js/projects-data.js -->
+          <!-- Populated dynamically by js/main.js -->
         </div>
       </div>
     </section>
@@ -344,16 +350,17 @@
     <!-- Contact Section -->
     <section class="section section-alt" id="contact">
       <div class="container">
-        <div class="contact-card">
-          <div class="contact-copy">
-            <span class="section-kicker mono">04 // CONTACT</span>
-            <h2 class="section-title">Let's Build Something Real</h2>
-            <p class="section-subtitle">
-              Interested in VLSI/ASIC verification, embedded hardware, PCB design, EV electronics, or Edge AI internships and collaborations? Reach out directly.
-            </p>
-          </div>
+        <div class="section-header reveal">
+          <span class="section-kicker mono">04 // Contact</span>
+          <h2 class="section-title">Let's Build Something <span class="serif-italic">Real</span></h2>
+          <p class="section-subtitle">
+            Open to VLSI/ASIC verification, embedded hardware, PCB design, EV electronics, and Edge AI internships or collaborations.
+          </p>
+        </div>
 
-          <div class="contact-links">
+        <div class="contact-grid">
+          <!-- Direct Email & Social Cards -->
+          <div class="contact-direct reveal">
             <div class="contact-email-box">
               <div>
                 <span class="contact-label mono">EMAIL</span>
@@ -394,6 +401,49 @@
               </a>
             </div>
           </div>
+
+          <!-- Simple Contact Form -->
+          <div class="contact-form-card reveal" style="--reveal-delay: 90ms">
+            <h3 class="contact-form-title">Send a Quick Note</h3>
+            <p class="contact-form-sub">Drafts a pre-filled message straight to my inbox (no account or signup required).</p>
+
+            <form id="contact-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="cf-name">Name</label>
+                  <input class="form-input" id="cf-name" name="name" type="text" placeholder="Your name" required autocomplete="name" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="cf-email">Email</label>
+                  <input class="form-input" id="cf-email" name="email" type="email" placeholder="you@company.com" required autocomplete="email" />
+                </div>
+
+                <div class="form-group full">
+                  <label class="form-label" for="cf-topic">Topic</label>
+                  <select class="form-input" id="cf-topic" name="topic">
+                    <option value="Internship / Role">Internship / Role</option>
+                    <option value="Hardware / VLSI Collaboration">Hardware / VLSI Collaboration</option>
+                    <option value="Embedded / Edge AI Project">Embedded / Edge AI Project</option>
+                    <option value="General Hello">General Hello</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label class="form-label" for="cf-message">Message</label>
+                  <textarea class="form-input" id="cf-message" name="message" placeholder="Tell me about the project, team, or role..." required></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <span class="form-note mono">To: matharva357@gmail.com</span>
+                <button class="btn btn-primary magnetic" type="submit">
+                  Send Message
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -403,7 +453,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-copy">
-        &copy; <span id="current-year">2026</span> <strong>Atharva M</strong>. Built with HTML, CSS &amp; minimal JavaScript.
+        &copy; <span id="current-year">2026</span> <strong>Atharva M</strong>. Designed &amp; built with HTML, CSS &amp; vanilla JS.
       </p>
       <div class="footer-links mono">
         <a href="#home">Top &uarr;</a>
@@ -424,8 +474,12 @@
     <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Next image">&#8250;</button>
   </div>
 
-  <!-- Toast notification (copy email / missing resume notice) -->
+  <!-- Toast notification -->
   <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Custom Desktop Cursor (CSS hides completely on mobile/touch) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
   <script src="js/projects-data.js"></script>
   <script src="js/main.js"></script>

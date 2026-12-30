@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Project Detail Page Script (project.html?id=<slug>)
-   Loads project data from window.PROJECTS and renders full engineering view.
+   Project Case-Study Detail Script (project.html?id=<slug>) — v2
+   Renders Problem -> Solution -> Process -> Results, gallery + touch swipe,
+   scroll reveals, page transitions, and desktop custom cursor.
    ========================================================================== */
 
 (function () {
@@ -10,26 +11,83 @@
   const categoryLabels = window.CATEGORY_LABELS || {};
   const container = document.getElementById("project-container");
 
-  const yearEl = document.getElementById("current-year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  const isFinePointer =
+    window.matchMedia &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const prefersReduced =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Mobile nav toggle */
-  const toggle = document.getElementById("nav-toggle");
-  const nav = document.getElementById("site-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const isOpen = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(isOpen));
-    });
-    nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      });
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /* Smooth page-transition fade + bfcache reset */
+  requestAnimationFrame(() => document.body.classList.add("page-ready"));
+  window.addEventListener("pageshow", () => {
+    document.body.classList.remove("page-leaving");
+    document.body.classList.add("page-ready");
+  });
+
+  if (!prefersReduced) {
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest("a[href]");
+      if (!link) return;
+      const href = link.getAttribute("href");
+      if (
+        !href ||
+        href.startsWith("#") ||
+        href.startsWith("mailto:") ||
+        link.target === "_blank" ||
+        href.endsWith(".pdf") ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      if (/^https?:\/\//i.test(href) && !href.startsWith(window.location.origin)) return;
+      event.preventDefault();
+      document.body.classList.add("page-leaving");
+      setTimeout(() => {
+        window.location.href = href;
+      }, 200);
     });
   }
 
-  /* Toast helper & Resume PDF graceful check */
+  const yearEl = document.getElementById("current-year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* Header scroll & mobile drawer */
+  const header = document.getElementById("site-header");
+  if (header) {
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 18);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  const toggle = document.getElementById("nav-toggle");
+  const nav = document.getElementById("site-nav");
+  if (toggle && nav) {
+    const setOpen = (open) => {
+      nav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("nav-open", open);
+    };
+    toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("open")) setOpen(false);
+    });
+  }
+
+  /* Toast & Resume check */
   let toastTimer = null;
   function showToast(message) {
     const toast = document.getElementById("toast");
@@ -50,7 +108,7 @@
         const res = await fetch(href, { method: "HEAD" });
         if (!res.ok) {
           event.preventDefault();
-          showToast("Resume PDF placeholder: drop your file at " + href);
+          showToast("Resume PDF placeholder: add your file at " + href);
         }
       } catch (_err) {
         /* Fallback to normal navigation */
@@ -58,13 +116,72 @@
     });
   });
 
-  function esc(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+  function observeReveals() {
+    const targets = document.querySelectorAll(".reveal");
+    if (!targets.length) return;
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    targets.forEach((el) => obs.observe(el));
+  }
+
+  function initDesktopCursor() {
+    if (!isFinePointer || prefersReduced) return;
+    const dot = document.getElementById("cursor-dot");
+    const ring = document.getElementById("cursor-ring");
+    if (!dot || !ring) return;
+
+    document.body.classList.add("has-custom-cursor");
+    let mx = -100, my = -100, rx = -100, ry = -100;
+
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      mx = event.clientX;
+      my = event.clientY;
+      dot.style.left = mx + "px";
+      dot.style.top = my + "px";
+      document.body.classList.add("cursor-active");
+    });
+
+    document.addEventListener("pointerleave", () => {
+      document.body.classList.remove("cursor-active");
+    });
+
+    document.addEventListener("pointerover", (event) => {
+      if (event.target.closest("[data-cursor='view']")) {
+        document.body.classList.add("cursor-view");
+        document.body.classList.remove("cursor-hover");
+        ring.textContent = "VIEW";
+      } else if (event.target.closest("a, button")) {
+        document.body.classList.add("cursor-hover");
+        document.body.classList.remove("cursor-view");
+        ring.textContent = "";
+      } else {
+        document.body.classList.remove("cursor-hover", "cursor-view");
+        ring.textContent = "";
+      }
+    });
+
+    function tick() {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      ring.style.left = rx + "px";
+      ring.style.top = ry + "px";
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
   }
 
   function initLightbox(items) {
@@ -78,6 +195,7 @@
 
     let idx = 0;
     let lastFocus = null;
+    let touchStartX = 0;
 
     if (prevBtn) prevBtn.hidden = items.length < 2;
     if (nextBtn) nextBtn.hidden = items.length < 2;
@@ -107,11 +225,29 @@
     if (closeBtn) closeBtn.addEventListener("click", close);
     if (prevBtn) prevBtn.addEventListener("click", () => show(idx - 1));
     if (nextBtn) nextBtn.addEventListener("click", () => show(idx + 1));
-
     modal.addEventListener("click", (event) => {
       if (event.target === modal) close();
     });
-
+    modal.addEventListener(
+      "touchstart",
+      (event) => {
+        if (event.changedTouches && event.changedTouches[0]) {
+          touchStartX = event.changedTouches[0].clientX;
+        }
+      },
+      { passive: true }
+    );
+    modal.addEventListener(
+      "touchend",
+      (event) => {
+        if (!event.changedTouches || !event.changedTouches[0] || items.length < 2) return;
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 48) {
+          show(deltaX < 0 ? idx + 1 : idx - 1);
+        }
+      },
+      { passive: true }
+    );
     document.addEventListener("keydown", (event) => {
       if (modal.hidden) return;
       if (event.key === "Escape") close();
@@ -131,10 +267,11 @@
 
     container.innerHTML =
       '<div class="not-found-box">' +
-        '<h1>Project Not Found</h1>' +
+        '<h1>Case Study Not Found</h1>' +
         '<p>' + msg + '</p>' +
-        '<a class="btn btn-primary" href="index.html#projects">&larr; Back to All Projects</a>' +
+        '<a class="btn btn-primary" href="index.html#work">&larr; Back to All Work</a>' +
       '</div>';
+    initDesktopCursor();
   }
 
   if (!container) return;
@@ -152,22 +289,23 @@
   const prevProject = projects[(currentIndex - 1 + projects.length) % projects.length];
   const nextProject = projects[(currentIndex + 1) % projects.length];
   const catLabel = categoryLabels[project.category] || project.category;
+  const cs = project.caseStudy || {};
 
-  document.title = project.title + " — Atharva M";
+  document.title = project.title + " — Case Study · Atharva M";
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) metaDesc.setAttribute("content", project.shortDescription);
 
   const actionButtons = [
-    '<a class="btn btn-primary" href="' + esc(project.github) + '" target="_blank" rel="noopener">View on GitHub &nearr;</a>'
+    '<a class="btn btn-primary" href="' + esc(project.github) + '" target="_blank" rel="noopener">View on GitHub &#8599;</a>'
   ];
   if (project.demo) {
     actionButtons.push(
-      '<a class="btn btn-outline" href="' + esc(project.demo) + '" target="_blank" rel="noopener">Open Live Demo &nearr;</a>'
+      '<a class="btn btn-outline" href="' + esc(project.demo) + '" target="_blank" rel="noopener">Open Live Demo &#8599;</a>'
     );
   }
   (project.secondaryLinks || []).forEach((s) => {
     actionButtons.push(
-      '<a class="btn btn-outline" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + ' &nearr;</a>'
+      '<a class="btn btn-outline" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + ' &#8599;</a>'
     );
   });
 
@@ -181,73 +319,101 @@
     )
     .join("");
 
-  const galleryList = project.gallery && project.gallery.length
-    ? project.gallery
-    : [{ src: project.cover, alt: project.coverAlt || project.title, caption: project.title }];
+  const galleryList =
+    project.gallery && project.gallery.length
+      ? project.gallery
+      : [{ src: project.cover, alt: project.coverAlt || project.title, caption: project.title }];
 
   const galleryHtml = galleryList
     .map(
       (img, i) =>
-        '<figure class="detail-gallery-item">' +
+        '<figure class="detail-gallery-item reveal" data-cursor="view">' +
           '<button class="detail-gallery-btn" type="button" data-detail-img="' + i + '" aria-label="Zoom image: ' + esc(img.caption || img.alt || project.title) + '">' +
-            '<img src="' + esc(img.src) + '" alt="' + esc(img.alt || project.title) + '" loading="' + (i === 0 ? "eager" : "lazy") + '" />' +
+            '<img src="' + esc(img.src) + '" alt="' + esc(img.alt || project.title) + '" loading="lazy" />' +
             '<figcaption class="detail-gallery-cap mono">' + esc(img.caption || "") + '</figcaption>' +
           '</button>' +
         '</figure>'
     )
     .join("");
 
-  const overviewHtml = (project.overview || [])
-    .map((p) => "<p>" + esc(p) + "</p>")
+  const processHtml = (cs.process || [])
+    .map(
+      (step, i) =>
+        '<li><span class="case-list-num">' + String(i + 1).padStart(2, "0") + '</span><span>' + esc(step) + '</span></li>'
+    )
     .join("");
 
-  const featuresHtml = (project.features || [])
-    .map((f) => "<li>" + esc(f) + "</li>")
+  const resultsHtml = (cs.results || [])
+    .map(
+      (res, i) =>
+        '<li><span class="case-list-num">R' + (i + 1) + '</span><span>' + esc(res) + '</span></li>'
+    )
     .join("");
 
-  const tagsHtml = (project.tags || [])
-    .map((t) => '<span class="tag">' + esc(t) + '</span>')
-    .join("");
+  const tagsHtml = (project.tags || []).map((t) => '<span class="tag">' + esc(t) + '</span>').join("");
 
   container.innerHTML =
-    '<nav class="breadcrumb mono" aria-label="Breadcrumb">' +
+    '<nav class="breadcrumb mono reveal" aria-label="Breadcrumb">' +
       '<a href="index.html">Home</a>' +
       '<span aria-hidden="true">/</span>' +
-      '<a href="index.html#projects">Projects</a>' +
+      '<a href="index.html#work">Work</a>' +
       '<span aria-hidden="true">/</span>' +
       '<span>' + esc(project.title) + '</span>' +
     '</nav>' +
 
-    '<header class="detail-header">' +
-      '<span class="detail-cat mono">' + esc(catLabel) + '</span>' +
+    '<header class="detail-header reveal">' +
+      '<span class="detail-cat mono">' + esc(catLabel) + (project.highlight ? ' &middot; ' + esc(project.highlight) : '') + '</span>' +
       '<h1 class="detail-title">' + esc(project.title) + '</h1>' +
       '<p class="detail-summary">' + esc(project.shortDescription) + '</p>' +
       '<div class="detail-actions">' + actionButtons.join("") + '</div>' +
     '</header>' +
 
-    '<section class="metrics-bar" aria-label="Key engineering metrics">' +
-      metricsHtml +
-    '</section>' +
+    '<div class="detail-hero-media reveal" data-cursor="view">' +
+      '<button type="button" data-detail-img="0" aria-label="Zoom cover image">' +
+        '<img src="' + esc(galleryList[0].src) + '" alt="' + esc(galleryList[0].alt || project.title) + '" loading="eager" />' +
+      '</button>' +
+    '</div>' +
 
-    '<section class="detail-gallery" aria-label="Project gallery">' +
-      '<div class="detail-gallery-grid" id="detail-gallery-grid">' +
-        galleryHtml +
-      '</div>' +
+    '<section class="metrics-bar reveal" aria-label="Key engineering metrics">' +
+      metricsHtml +
     '</section>' +
 
     '<div class="detail-body-grid">' +
       '<div class="detail-content">' +
-        '<section class="detail-section">' +
-          '<h2>Engineering Overview</h2>' +
-          overviewHtml +
-        '</section>' +
-        '<section class="detail-section">' +
-          '<h2>Architecture &amp; Key Highlights</h2>' +
-          '<ul class="feature-list">' + featuresHtml + '</ul>' +
-        '</section>' +
+        (cs.problem
+          ? '<section class="case-block reveal">' +
+              '<span class="case-step-kicker mono">01 // PROBLEM</span>' +
+              '<h2>The Challenge</h2>' +
+              '<p>' + esc(cs.problem) + '</p>' +
+            '</section>'
+          : "") +
+
+        (cs.solution
+          ? '<section class="case-block reveal">' +
+              '<span class="case-step-kicker mono">02 // SOLUTION</span>' +
+              '<h2>Architecture &amp; Approach</h2>' +
+              '<p>' + esc(cs.solution) + '</p>' +
+            '</section>'
+          : "") +
+
+        (processHtml
+          ? '<section class="case-block reveal">' +
+              '<span class="case-step-kicker mono">03 // PROCESS</span>' +
+              '<h2>How It Was Built &amp; Verified</h2>' +
+              '<ul class="case-list">' + processHtml + '</ul>' +
+            '</section>'
+          : "") +
+
+        (resultsHtml
+          ? '<section class="case-block reveal">' +
+              '<span class="case-step-kicker mono">04 // RESULTS</span>' +
+              '<h2>Verified Outcomes</h2>' +
+              '<ul class="case-list">' + resultsHtml + '</ul>' +
+            '</section>'
+          : "") +
       '</div>' +
 
-      '<aside class="detail-sidebar">' +
+      '<aside class="detail-sidebar reveal">' +
         '<div class="sidebar-card">' +
           '<h3>Project Metadata</h3>' +
           '<dl class="sidebar-meta-list">' +
@@ -261,28 +427,47 @@
           '<h3>Tools &amp; Stack</h3>' +
           '<div class="tag-list">' + tagsHtml + '</div>' +
         '</div>' +
+
+        '<div class="sidebar-card">' +
+          '<h3>Quick Links</h3>' +
+          '<div class="detail-actions">' +
+            '<a class="btn btn-sm btn-outline" href="index.html#contact">Discuss This Build</a>' +
+          '</div>' +
+        '</div>' +
       '</aside>' +
     '</div>' +
 
-    '<nav class="project-pager" aria-label="Project navigation">' +
+    (galleryList.length > 0
+      ? '<section class="detail-gallery" aria-label="Project gallery">' +
+          '<div class="detail-gallery-head reveal">' +
+            '<span class="section-kicker mono">Visual Evidence</span>' +
+            '<h2 class="subsection-title">Captures, Waveforms &amp; Hardware</h2>' +
+          '</div>' +
+          '<div class="detail-gallery-grid" id="detail-gallery-grid">' +
+            galleryHtml +
+          '</div>' +
+        '</section>'
+      : "") +
+
+    '<nav class="project-pager reveal" aria-label="Project navigation">' +
       '<a class="pager-link" href="project.html?id=' + encodeURIComponent(prevProject.id) + '">' +
-        '<span class="pager-label mono">&larr; Previous Project</span>' +
+        '<span class="pager-label mono">&larr; Previous Case Study</span>' +
         '<span class="pager-title">' + esc(prevProject.title) + '</span>' +
       '</a>' +
       '<a class="pager-link pager-next" href="project.html?id=' + encodeURIComponent(nextProject.id) + '">' +
-        '<span class="pager-label mono">Next Project &rarr;</span>' +
+        '<span class="pager-label mono">Next Case Study &rarr;</span>' +
         '<span class="pager-title">' + esc(nextProject.title) + '</span>' +
       '</a>' +
     '</nav>';
 
   const lightbox = initLightbox(galleryList);
-  const galleryGrid = document.getElementById("detail-gallery-grid");
-  if (galleryGrid) {
-    galleryGrid.addEventListener("click", (event) => {
-      const btn = event.target.closest(".detail-gallery-btn");
-      if (!btn) return;
-      const i = parseInt(btn.getAttribute("data-detail-img"), 10);
-      if (!Number.isNaN(i)) lightbox.open(i);
-    });
-  }
+  container.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-detail-img]");
+    if (!btn) return;
+    const i = parseInt(btn.getAttribute("data-detail-img"), 10);
+    if (!Number.isNaN(i)) lightbox.open(i);
+  });
+
+  observeReveals();
+  initDesktopCursor();
 })();

@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Detailed engineering breakdown, metrics, architecture, and gallery for Atharva M's portfolio project." />
-  <meta name="theme-color" content="#090c0a" />
-  <title>Project Details — Atharva M</title>
+  <meta name="description" content="Detailed engineering case study covering Problem, Solution, Process, and Results for Atharva M's portfolio." />
+  <meta name="theme-color" content="#060807" />
+  <title>Case Study — Atharva M</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <a class="skip-link" href="#project-main">Skip to project details</a>
+  <a class="skip-link" href="#project-main">Skip to case study</a>
 
   <!-- Header / Navbar -->
   <header class="site-header" id="site-header">
@@ -33,11 +33,11 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
         <a class="nav-link" href="index.html#home">Home</a>
+        <a class="nav-link active" href="index.html#work">Work</a>
         <a class="nav-link" href="index.html#about">About</a>
-        <a class="nav-link active" href="index.html#projects">Projects</a>
-        <a class="nav-link" href="index.html#gallery">Lab Gallery</a>
+        <a class="nav-link" href="index.html#gallery">Lab</a>
         <a class="nav-link" href="index.html#contact">Contact</a>
-        <a class="btn btn-sm btn-outline resume-link" href="assets/Atharva_M_Resume.pdf" data-resume-link="true" target="_blank" rel="noopener">
+        <a class="btn btn-sm btn-outline nav-resume resume-link" href="assets/Atharva_M_Resume.pdf" data-resume-link="true" target="_blank" rel="noopener">
           Resume
         </a>
       </nav>
@@ -46,8 +46,7 @@
 
   <main id="project-main" class="detail-main">
     <div class="container" id="project-container">
-      <!-- Populated dynamically by js/project-detail.js -->
-      <div class="detail-loading mono">Loading project details&hellip;</div>
+      <div class="detail-loading mono">Loading case study&hellip;</div>
     </div>
   </main>
 
@@ -55,10 +54,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-copy">
-        &copy; <span id="current-year">2026</span> <strong>Atharva M</strong>. Built with HTML, CSS &amp; minimal JavaScript.
+        &copy; <span id="current-year">2026</span> <strong>Atharva M</strong>. Designed &amp; built with HTML, CSS &amp; vanilla JS.
       </p>
       <div class="footer-links mono">
-        <a href="index.html#projects">&larr; All Projects</a>
+        <a href="index.html#work">&larr; All Work</a>
         <a href="https://github.com/ATHARVA316-DEV" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/atharva-m-73770b333/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -78,6 +77,10 @@
 
   <!-- Toast notification -->
   <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Custom Desktop Cursor -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
   <script src="js/projects-data.js"></script>
   <script src="js/project-detail.js"></script>
