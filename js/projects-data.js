@@ -293,8 +293,8 @@ window.PROJECTS = [
     category: "ai",
     shortDescription:
       "On-device Circle vs. L gesture classifier on ESP32-S3 using dual HC-SR04 sensors, 3-point FIR filtering, and a 4.47 KB PyTorch MLP in C.",
-    cover: "assets/esp32-cam-oled-perfboard-prototype.jpeg",
-    coverAlt: "Soldered ESP32, ESP32-CAM, and OLED perfboard prototype",
+    cover: "assets/g1.png",
+    coverAlt: "ESP32-S3 TinyML Gesture Recognition Wokwi circuit with dual HC-SR04 ultrasonic sensors, SSD1306 OLED, LEDs, and pushbuttons",
     tags: ["ESP32-S3", "PyTorch", "TinyML", "C++", "Wokwi"],
     github: "https://github.com/ATHARVA316-DEV/ESP32-TinyML-Gesture-Recognition",
     role: "ML Training & Edge Firmware",
@@ -334,9 +334,9 @@ window.PROJECTS = [
     ],
     gallery: [
       {
-        src: "assets/esp32-cam-oled-perfboard-prototype.jpeg",
-        alt: "Custom soldered ESP32 and OLED perfboard hardware node",
-        caption: "Custom soldered ESP32, ESP32-CAM, and OLED perfboard node used in Edge AI hardware experiments."
+        src: "assets/g1.png",
+        alt: "ESP32-S3 TinyML Gesture Recognition Wokwi circuit with dual HC-SR04 ultrasonic sensors, SSD1306 OLED, LEDs, and pushbuttons",
+        caption: "ESP32-S3-DevKitC-1 wired to dual HC-SR04 ultrasonic sensors, SSD1306 OLED plotting a Circle gesture, indicator LEDs, and 3 tactile buttons in Wokwi."
       }
     ]
   },
